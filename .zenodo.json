@@ -1,0 +1,33 @@
+{
+  "upload_type": "software",
+  "title": "slotaudit-mcp: a read-only MCP server over SlotAudit's public data",
+  "description": "<p>A read-only Model Context Protocol server over the public data of SlotAudit (https://slotaudit.com/data): slot figures as studios state them, counted study results and the RTP licensed casinos state. Five tools, no key; every answer carries the slotaudit.com page and the date.</p>",
+  "creators": [
+    {
+      "name": "Karajanov, Matze",
+      "affiliation": "SlotAudit",
+      "orcid": "0009-0004-4790-4717"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "imprint_publisher": "SlotAudit",
+  "keywords": [
+    "Model Context Protocol",
+    "MCP",
+    "return to player",
+    "RTP",
+    "slot machines",
+    "open data",
+    "online gambling",
+    "MCP server"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://slotaudit.com/data",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "dataset"
+    }
+  ]
+}
