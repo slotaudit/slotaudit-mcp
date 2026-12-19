@@ -6,7 +6,7 @@
   "state \"rounded\" means the casino printed a whole number less than one point from the top figure, which says nothing about the version; \"unknown\" means no studio figure is on file. Neither is compared.",
   "Brands on one platform that show the same page are counted once (counted_once_with).",
   "own_jackpot names the casino's own jackpot where the game page shows one; the page does not say whether that jackpot is inside the stated percentage.",
-  "Nothing here says why a casino chose a version. Choosing a certified version is allowed in these markets; see each country page."
+  "Nothing here says why a casino chose a version. Nothing in the rules I read for these markets forbids choosing a certified lower version; see each country page."
  ],
  "totals": {
   "all": {
