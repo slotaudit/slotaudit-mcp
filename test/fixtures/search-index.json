@@ -1,0 +1,226 @@
+{
+ "slots": [
+  {
+   "s": "gates-of-olympus-1000",
+   "n": "Gates of Olympus 1000",
+   "p": "Pragmatic Play",
+   "i": "/art/gates-of-olympus-1000.webp",
+   "m": 1,
+   "r": 96.5,
+   "w": 15000,
+   "b": 100,
+   "d": "2023-12-14",
+   "c": "published"
+  },
+  {
+   "s": "sweet-bonanza-1000",
+   "n": "Sweet Bonanza 1000",
+   "p": "Pragmatic Play",
+   "i": "/art/sweet-bonanza-1000.webp",
+   "m": 1,
+   "r": 96.53,
+   "w": 25000,
+   "b": 100,
+   "d": "2024-06-03",
+   "c": "published"
+  },
+  {
+   "s": "sugar-rush-1000",
+   "n": "Sugar Rush 1000",
+   "p": "Pragmatic Play",
+   "i": "/art/sugar-rush-1000.webp",
+   "m": 1,
+   "r": 96.53,
+   "w": 25000,
+   "b": 100,
+   "d": "2024-03-18",
+   "c": "published"
+  },
+  {
+   "s": "sweet-bonanza-slot",
+   "n": "Sweet Bonanza",
+   "p": "Pragmatic Play",
+   "i": "/art/sweet-bonanza-slot.webp",
+   "w": 21100,
+   "b": 100,
+   "v": "low",
+   "d": "2019-06-25",
+   "c": "running"
+  },
+  {
+   "s": "gates-of-olympus",
+   "n": "Gates of Olympus",
+   "p": "Pragmatic Play",
+   "i": "/art/gates-of-olympus.webp",
+   "m": 1,
+   "r": 96.5,
+   "w": 5000,
+   "b": 100,
+   "v": "high",
+   "c": "published"
+  },
+  {
+   "s": "big-bass-bonanza",
+   "n": "Big Bass Bonanza",
+   "p": "Pragmatic Play",
+   "i": "/art/big-bass-bonanza.webp",
+   "m": 1,
+   "r": 96.71,
+   "w": 2100,
+   "c": "published"
+  },
+  {
+   "s": "mental",
+   "n": "Mental",
+   "p": "Nolimit City",
+   "i": "/art/mental.webp",
+   "m": 1,
+   "r": 96.08,
+   "w": 66666,
+   "f": 216,
+   "h": 34.19,
+   "b": 80,
+   "d": "2021-08-31"
+  },
+  {
+   "s": "wanted-dead-or-a-wild",
+   "n": "Wanted Dead Or a Wild",
+   "p": "Hacksaw Gaming",
+   "i": "/art/wanted-dead-or-a-wild.webp",
+   "r": 96.38,
+   "w": 12500,
+   "v": "high"
+  },
+  {
+   "s": "razor-shark",
+   "n": "Razor Shark",
+   "p": "Push Gaming",
+   "i": "/art/razor-shark.webp",
+   "m": 1,
+   "r": 96.7,
+   "v": "high"
+  },
+  {
+   "s": "money-train-4",
+   "n": "Money Train 4",
+   "p": "Relax Gaming",
+   "i": "/art/money-train-4.webp",
+   "m": 1,
+   "r": 96.1,
+   "w": 150000,
+   "d": "2023-09-20"
+  },
+  {
+   "s": "the-dog-house-slot",
+   "n": "The Dog House",
+   "p": "Pragmatic Play",
+   "i": "/art/the-dog-house-slot.webp",
+   "m": 1,
+   "r": 96.51,
+   "w": 6750,
+   "d": "2019-05-09",
+   "c": "running"
+  },
+  {
+   "s": "starburst",
+   "n": "Starburst",
+   "p": "NetEnt",
+   "i": "/art/starburst.webp",
+   "r": 96.08,
+   "w": 800,
+   "h": 23,
+   "v": "medium",
+   "d": "2012-01-23"
+  },
+  {
+   "s": "san-quentin-xways",
+   "n": "San Quentin xWays®",
+   "p": "Nolimit City",
+   "i": "/art/san-quentin-xways.webp",
+   "m": 1,
+   "r": 96.03,
+   "w": 150000,
+   "f": 230,
+   "h": 34.25,
+   "b": 100,
+   "d": "2021-01-12"
+  },
+  {
+   "s": "le-bandit",
+   "n": "Le Bandit",
+   "p": "Hacksaw Gaming",
+   "i": "/art/le-bandit.webp",
+   "r": 96.34,
+   "w": 10000,
+   "v": "medium"
+  },
+  {
+   "s": "jammin-jars",
+   "n": "Jammin’ Jars",
+   "p": "Push Gaming",
+   "i": "/art/jammin-jars.webp",
+   "m": 1,
+   "r": 96.83,
+   "v": "high"
+  },
+  {
+   "s": "sugar-rush",
+   "n": "Sugar Rush",
+   "p": "Pragmatic Play",
+   "i": "/art/sugar-rush.webp",
+   "m": 1,
+   "r": 96.5,
+   "w": 5000,
+   "b": 100,
+   "d": "2022-06-30",
+   "c": "published"
+  },
+  {
+   "s": "starlight-princess-1000",
+   "n": "Starlight Princess 1000",
+   "p": "Pragmatic Play",
+   "i": "/art/starlight-princess-1000.webp",
+   "m": 1,
+   "r": 96.5,
+   "w": 15000,
+   "b": 100,
+   "d": "2023-10-26",
+   "c": "published"
+  },
+  {
+   "s": "gates-of-olympus-super-scatter",
+   "n": "Gates of Olympus Super Scatter",
+   "p": "Pragmatic Play",
+   "i": "/art/gates-of-olympus-super-scatter.webp",
+   "m": 1,
+   "r": 96.5,
+   "w": 50000,
+   "b": 100,
+   "c": "published"
+  },
+  {
+   "s": "big-bass-splash",
+   "n": "Big Bass Splash",
+   "p": "Pragmatic Play",
+   "i": "/art/big-bass-splash.webp",
+   "m": 1,
+   "r": 96.71,
+   "w": 5000,
+   "b": 100
+  },
+  {
+   "s": "fire-in-the-hole-3",
+   "n": "Fire in the Hole 3",
+   "p": "Nolimit City",
+   "i": "/art/fire-in-the-hole-3.webp",
+   "m": 1,
+   "r": 96.05,
+   "w": 70000,
+   "f": 231,
+   "h": 22.18,
+   "b": 700,
+   "d": "2025-06-03"
+  }
+ ],
+ "pages": []
+}

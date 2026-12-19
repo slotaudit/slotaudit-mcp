@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Matzedoon/slotaudit-mcp",
+  "description": "Read-only slot data from SlotAudit: studio-stated figures, counted study results, casino-stated RTP.",
+  "repository": {
+    "url": "https://github.com/Matzedoon/slotaudit-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "slotaudit-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "SLOTAUDIT_BASE_URL",
+          "description": "Base URL of the SlotAudit data (default https://slotaudit.com). Only change for tests.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+# slotaudit-mcp
+
+> DRAFT, nothing here is published yet. The `npx` command below works once the package is on npm.
+
+A small, read-only [MCP](https://modelcontextprotocol.io) server over [SlotAudit](https://slotaudit.com)'s public slot data. No API key, no account, no write access.
+
+It keeps three kinds of figures apart, and says which one you are looking at:
+
+| Kind | Tool | What it is |
+|---|---|---|
+| Stated by the studio | `get_slot` | The figures the studio publishes (RTP versions, volatility, max win, bonus buy price). Not measured. |
+| Counted by SlotAudit | `get_study` | Rounds counted in the studio's demo. One sample, not proof of the game's true return. |
+| Stated by the casino | `casino_figures` | The RTP a licensed casino prints on its own public page, read on a date. Not measured. |
+
+## Tools
+
+- `find_slot` `{query}`: a slot name to at most 5 candidate slugs (name, studio, slotaudit.com page).
+- `get_slot` `{slug}`: the studio's stated figures with page, studio source and read date. If SlotAudit counted the game it points to `get_study`. An unknown slug answers "SlotAudit has no page for it".
+- `get_study` `{study}`: a slot slug or study id. Counted return per mode (standard, ante, bonus buy, super bonus buy), counted rounds, 95% interval, the studio's stated RTP for that mode, publication date, study page and the `rounds.csv` URL.
+- `casino_figures` `{country, slot_slug?, limit?}`: what licensed casinos in that country state, with the studio's top figure, read date and casino page. Country totals (figures compared, below the studio's top figure) are computed from the rows; rows marked as counted once with another are left out of totals.
+- `list_markets`: the countries with figures, counts and their slotaudit.com pages.
+
+Every answer carries the slotaudit.com page(s) and the reading or publication date(s), as text plus `structuredContent`.
+
+## Install
+
+```bash
+npx -y slotaudit-mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`), and the same shape for most MCP clients:
+
+```json
+{
+  "mcpServers": {
+    "slotaudit": { "command": "npx", "args": ["-y", "slotaudit-mcp"] }
+  }
+}
+```
+
+Claude Code: `claude mcp add slotaudit -- npx -y slotaudit-mcp`
+
+From source: `npm install && npm run build && node dist/index.js`.
+
+## Configuration
+
+| Variable | Default | |
+|---|---|---|
+| `SLOTAUDIT_BASE_URL` | `https://slotaudit.com` | Where the data is read from. Mainly for tests. |
+
+Responses are cached in memory for 10 minutes, requests time out after 15 seconds, and the user agent is `slotaudit-mcp/0.1 (+https://slotaudit.com/data)`.
+
+## Data sources
+
+Read from `https://slotaudit.com`: `/data/v1/studies.json`, `/data/v1/casino-figures.json`, `/data/v1/slots/<slug>.json` and `/search-index.json` (only slug, name and studio are used).
+
+## Limits
+
+- Three kinds of figure, never mixed: a studio's RTP is the studio's own statement; a SlotAudit study is one demo sample with an interval; a casino figure is what a page printed on a day.
+- There is no slot catalogue: you can look a slot up by name (at most 5 candidates) or slug, never list every slot. A slug with no page means SlotAudit has nothing on it.
+- Casino figures cover the countries `list_markets` returns, as read on the dates given.
+- Nothing here is gambling advice.
+
+## Develop
+
+```bash
+npm install
+npm test        # tsc + unit tests against local fixtures + a stdio JSON-RPC smoke test
+npm run build
+```
+
+`test/fixtures/` holds studies and casino rows built from real SlotAudit files; the slot files under `test/fixtures/data/v1/slots/` are invented test values.
+
+## Licence and credit
+
+Code: MIT, see `LICENSE`. Data credit: **SlotAudit, https://slotaudit.com**.

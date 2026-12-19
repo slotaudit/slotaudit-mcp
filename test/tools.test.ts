@@ -1,0 +1,177 @@
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { SlotAuditClient, NotFoundError, SlotAuditError } from "../src/client.js";
+import { casinoFigures, findSlot, getSlot, getStudy, listMarkets, totalsOf, STUDY_NOTE, CASINO_NOTE } from "../src/tools.js";
+import type { CasinoFile } from "../src/types.js";
+import { startFixtureServer, type FixtureServer } from "./helpers.js";
+
+let fx: FixtureServer;
+let client: SlotAuditClient;
+before(async () => { fx = await startFixtureServer(); client = new SlotAuditClient({ baseUrl: fx.url }); });
+after(async () => { await fx.close(); });
+
+const hasUrlAndDate = (text: string) =>
+  /https:\/\/slotaudit\.com(\/\S*)?/.test(text) && /\b20\d\d-\d\d-\d\d\b/.test(text);
+
+test("find_slot: name -> candidates, at most 5, each with a games page", async () => {
+  const r = await findSlot(client, "gates of olympus");
+  const c = r.data.candidates as { slug: string; page: string }[];
+  assert.ok(c.length >= 1 && c.length <= 5);
+  assert.equal(c[0]!.slug, "gates-of-olympus");
+  for (const x of c) assert.equal(x.page, `https://slotaudit.com/games/${x.slug}`);
+  assert.ok(hasUrlAndDate(r.text), r.text);
+});
+
+test("find_slot: a broad query never returns more than 5 and only slug/name/studio/page", async () => {
+  const r = await findSlot(client, "s");
+  assert.ok((r.data.candidates as unknown[]).length <= 5);
+  const r2 = await findSlot(client, "pragmatic");
+  assert.deepEqual((r2.data.candidates as unknown[]), []); // studio names are not searched
+  for (const cnd of (await findSlot(client, "big bass")).data.candidates as object[]) {
+    assert.deepEqual(Object.keys(cnd).sort(), ["name", "page", "slug", "studio"]);
+  }
+});
+
+test("find_slot: no match says so and still cites slotaudit.com and a date", async () => {
+  const r = await findSlot(client, "zzzz nothing");
+  assert.deepEqual(r.data.candidates, []);
+  assert.match(r.text, /No slot on SlotAudit matches/);
+  assert.ok(hasUrlAndDate(r.text));
+});
+
+test("get_slot: studio figures with page, source and read date", async () => {
+  const r = await getSlot(client, "gates-of-olympus-1000");
+  assert.equal(r.data.found, true);
+  assert.match(r.text, /Figures as the studio states them/);
+  assert.match(r.text, /get_study/); // counted_by_slotaudit true
+  assert.match(r.text, /studio figures read on 2026-12-16/);
+  assert.match(r.text, /pragmaticplay\.com/);
+  assert.ok(hasUrlAndDate(r.text));
+});
+
+test("get_slot: not counted slot does not point to get_study", async () => {
+  const r = await getSlot(client, "starburst");
+  assert.match(r.text, /has not counted/);
+  assert.doesNotMatch(r.text, /call get_study/);
+});
+
+test("get_slot: 404 gives a clear 'no page' answer", async () => {
+  const r = await getSlot(client, "does-not-exist");
+  assert.equal(r.data.found, false);
+  assert.match(r.text, /SlotAudit has no page for "does-not-exist"/);
+  assert.ok(hasUrlAndDate(r.text));
+  assert.ok(!r.isError);
+});
+
+test("get_slot: path-traversal style slugs are rejected before any request", async () => {
+  fx.hits.clear();
+  const r = await getSlot(client, "../studies");
+  assert.ok(r.isError);
+  assert.equal(fx.hits.size, 0);
+});
+
+test("get_study: by slot slug, counted figures per mode with rounds.csv", async () => {
+  const r = await getStudy(client, "sweet-bonanza-1000");
+  const s = (r.data.studies as { modes: unknown[]; rounds_csv: string; published: string; page: string }[])[0]!;
+  assert.equal(s.modes.length, 4);
+  assert.match(s.rounds_csv, /rounds\.csv$/);
+  assert.match(r.text, new RegExp(STUDY_NOTE.replace(/[.]/g, "\\.")));
+  assert.match(r.text, /50,000 counted rounds/);
+  assert.match(r.text, /bonus buy: 1,000 counted rounds/);
+  assert.match(r.text, /published 2026-12-17/);
+  assert.ok(hasUrlAndDate(r.text));
+});
+
+test("get_study: by study id; unknown key says no study", async () => {
+  const id = "gates-of-olympus-1000-standard-v-ante";
+  const r = await getStudy(client, id);
+  assert.equal((r.data.studies as { id: string }[])[0]!.id, id);
+  const none = await getStudy(client, "no-such-slot");
+  assert.equal(none.data.found, false);
+  assert.match(none.text, /no counted study/);
+  assert.ok(hasUrlAndDate(none.text));
+});
+
+const figures = JSON.parse(fs.readFileSync("test/fixtures/data/v1/casino-figures.json", "utf8")) as CasinoFile;
+
+test("casino_figures: totals computed from rows, counted_once_with rows excluded", async () => {
+  const r = await casinoFigures(client, "Germany");
+  const rows = figures.figures.filter((x) => x.country === "germany");
+  const dup = rows.filter((x) => x.counted_once_with).length;
+  assert.ok(dup > 0, "fixture must contain duplicate rows for this test");
+  const t = r.data.country_totals as { figures_read: number; figures_compared: number; below_top: number; counted_once_rows_left_out: number };
+  assert.equal(t.counted_once_rows_left_out, dup);
+  assert.equal(t.figures_read, rows.length - dup);
+  const expectCompared = rows.filter((x) => !x.counted_once_with && x.compared).length;
+  const expectBelow = rows.filter((x) => !x.counted_once_with && x.compared && x.below_top).length;
+  assert.equal(t.figures_compared, expectCompared);
+  assert.equal(t.below_top, expectBelow);
+  assert.equal(totalsOf(rows).figures_compared, expectCompared);
+  assert.match(r.text, new RegExp(CASINO_NOTE.replace(/[.]/g, "\\.")));
+  assert.ok(hasUrlAndDate(r.text));
+  assert.match(r.text, /https:\/\/slotaudit\.com\/casinos\/germany/);
+});
+
+test("casino_figures: totals match the file's own country totals where the file has them", async () => {
+  const own = (figures.totals as { countries: Record<string, { figures_compared: number; below_top: number }> }).countries;
+  for (const [slug, o] of Object.entries(own)) {
+    const mine = totalsOf(figures.figures.filter((x) => x.country === slug));
+    assert.equal(mine.figures_compared, o.figures_compared, slug);
+    assert.equal(mine.below_top, o.below_top, slug);
+  }
+});
+
+test("casino_figures: country aliases and one-slot filter", async () => {
+  const uk = await casinoFigures(client, "UK");
+  assert.equal(uk.data.country, "united-kingdom");
+  const one = await casinoFigures(client, "netherlands", "big-bass-bonanza");
+  const shown = one.data.rows_shown as { slot: string }[];
+  assert.ok(shown.length >= 1);
+  for (const x of shown) assert.match(x.slot, /Big Bass Bonanza/i);
+  assert.ok(one.data.slot_totals);
+  assert.ok(hasUrlAndDate(one.text));
+});
+
+test("casino_figures: row listing is capped; unknown country answers with available ones", async () => {
+  const r = await casinoFigures(client, "sweden", undefined, 3);
+  assert.equal((r.data.rows_shown as unknown[]).length, 3);
+  assert.ok((r.data.rows_not_shown as number) > 0);
+  const bad = await casinoFigures(client, "atlantis");
+  assert.equal(bad.data.found, false);
+  assert.match(bad.text, /Sweden/);
+  assert.ok(hasUrlAndDate(bad.text));
+});
+
+test("list_markets: every country with counts, pages and dates", async () => {
+  const r = await listMarkets(client);
+  const m = r.data.markets as { country: string; page: string; figures_compared: number }[];
+  assert.equal(m.length, 6);
+  for (const x of m) assert.match(x.page, /^https:\/\/slotaudit\.com\/casinos(\/|$)/);
+  assert.ok(hasUrlAndDate(r.text));
+  assert.match(r.text, /Stated by the casino, not measured/);
+});
+
+test("client: caches responses for the TTL", async () => {
+  const c = new SlotAuditClient({ baseUrl: fx.url });
+  fx.hits.clear();
+  await c.getJson("/data/v1/studies.json");
+  await c.getJson("/data/v1/studies.json");
+  assert.equal(fx.hits.get("/data/v1/studies.json"), 1);
+  let t = 0;
+  const c2 = new SlotAuditClient({ baseUrl: fx.url, ttlMs: 100, now: () => t });
+  fx.hits.clear();
+  await c2.getJson("/data/v1/studies.json"); t = 500; await c2.getJson("/data/v1/studies.json");
+  assert.equal(fx.hits.get("/data/v1/studies.json"), 2);
+});
+
+test("client: 404 -> NotFoundError, timeout and network failure -> clear SlotAuditError", async () => {
+  await assert.rejects(client.getJson("/data/v1/slots/nope.json"), NotFoundError);
+  const slow = new SlotAuditClient({
+    baseUrl: "http://example.invalid", timeoutMs: 20,
+    fetchImpl: (_u, init) => new Promise((_res, rej) => { init?.signal?.addEventListener("abort", () => rej(init.signal!.reason)); }),
+  });
+  await assert.rejects(slow.getJson("/x.json"), (e: Error) => e instanceof SlotAuditError && /did not answer/.test(e.message));
+  const down = new SlotAuditClient({ baseUrl: "http://127.0.0.1:1", timeoutMs: 2000 });
+  await assert.rejects(down.getJson("/x.json"), (e: Error) => e instanceof SlotAuditError && /Could not reach/.test(e.message));
+});

@@ -1,0 +1,347 @@
+{
+ "studies": [
+  {
+   "id": "big-bass-bonanza-50000-standard-spins",
+   "slot": "Big Bass Bonanza",
+   "slot_slug": "big-bass-bonanza",
+   "studio": "Pragmatic Play",
+   "page": "https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins",
+   "published": "2026-12-17",
+   "dataset_digest": "bb812fb03f0096d427e7580ebc4ddf0a29bde71c712d3749d0cc246420a726b7",
+   "files": {
+    "folder": "https://slotaudit.com/data/studies/big-bass-bonanza-50000-standard-spins/",
+    "rounds": "https://slotaudit.com/data/studies/big-bass-bonanza-50000-standard-spins/rounds.csv",
+    "analysis": "https://slotaudit.com/data/studies/big-bass-bonanza-50000-standard-spins/analysis.json",
+    "manifest": "https://slotaudit.com/data/studies/big-bass-bonanza-50000-standard-spins/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.71,
+     "observed_return_percent": 91.054,
+     "return_percent_interval_95": [
+      85.18265170372244,
+      96.96440554339935
+     ]
+    }
+   }
+  },
+  {
+   "id": "gates-of-olympus-1000-standard-v-ante",
+   "slot": "Gates of Olympus 1000",
+   "slot_slug": "gates-of-olympus-1000",
+   "studio": "Pragmatic Play",
+   "page": "https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante",
+   "published": "2026-12-15",
+   "dataset_digest": "541d70455f511352d7f3f71ab3929edc918bf5270ab11fcd3f7e8c17f653409c",
+   "files": {
+    "folder": "https://slotaudit.com/data/studies/gates-of-olympus-1000-standard-v-ante/",
+    "rounds": "https://slotaudit.com/data/studies/gates-of-olympus-1000-standard-v-ante/rounds.csv",
+    "analysis": "https://slotaudit.com/data/studies/gates-of-olympus-1000-standard-v-ante/analysis.json",
+    "manifest": "https://slotaudit.com/data/studies/gates-of-olympus-1000-standard-v-ante/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 93.3542,
+     "return_percent_interval_95": [
+      84.38639919688606,
+      103.62477571769317
+     ]
+    },
+    "ante": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 116.62584,
+     "return_percent_interval_95": [
+      97.90910026625045,
+      142.01606851752157
+     ]
+    },
+    "bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.49,
+     "observed_return_percent": 90.2622,
+     "return_percent_interval_95": [
+      83.9798567549571,
+      97.14752338054969
+     ]
+    }
+   }
+  },
+  {
+   "id": "gates-of-olympus-standard-v-ante-v-bonus-buy",
+   "slot": "Gates of Olympus",
+   "slot_slug": "gates-of-olympus",
+   "studio": "Pragmatic Play",
+   "page": "https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy",
+   "published": "2026-12-17",
+   "dataset_digest": "f5c9d74df6bb690e0a89168ec903e54d995f8cd04846cd4b0cd1e29bb51455b5",
+   "files": {
+    "folder": "https://slotaudit.com/data/studies/gates-of-olympus-standard-v-ante-v-bonus-buy/",
+    "rounds": "https://slotaudit.com/data/studies/gates-of-olympus-standard-v-ante-v-bonus-buy/rounds.csv",
+    "analysis": "https://slotaudit.com/data/studies/gates-of-olympus-standard-v-ante-v-bonus-buy/analysis.json",
+    "manifest": "https://slotaudit.com/data/studies/gates-of-olympus-standard-v-ante-v-bonus-buy/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 96.6108,
+     "return_percent_interval_95": [
+      86.84548057365586,
+      107.3661282590069
+     ]
+    },
+    "ante": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 88.26456,
+     "return_percent_interval_95": [
+      81.39953572297057,
+      95.74711964491696
+     ]
+    },
+    "bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 89.74835,
+     "return_percent_interval_95": [
+      83.93454316721679,
+      96.34556269398765
+     ]
+    }
+   }
+  },
+  {
+   "id": "gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys",
+   "slot": "Gates of Olympus Super Scatter",
+   "slot_slug": "gates-of-olympus-super-scatter",
+   "studio": "Pragmatic Play",
+   "page": "https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys",
+   "published": "2026-12-18",
+   "dataset_digest": "e833f48a4a43a8f6f9377a46ba48df1380e67ef2e1ec417d0c8e7ab6edbb9aba",
+   "files": {
+    "folder": "https://slotaudit.com/data/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/",
+    "rounds": "https://slotaudit.com/data/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/rounds.csv",
+    "analysis": "https://slotaudit.com/data/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/analysis.json",
+    "manifest": "https://slotaudit.com/data/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 82.8837,
+     "return_percent_interval_95": [
+      76.4926475,
+      89.5351725
+     ]
+    },
+    "ante": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.55,
+     "observed_return_percent": 84.70086666666667,
+     "return_percent_interval_95": [
+      77.03025,
+      92.18828166666665
+     ]
+    },
+    "bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 104.44915,
+     "return_percent_interval_95": [
+      91.14670218332046,
+      121.8236087309366
+     ]
+    },
+    "super_bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.49,
+     "observed_return_percent": 96.14972,
+     "return_percent_interval_95": [
+      86.77029775,
+      106.55877275
+     ]
+    }
+   }
+  },
+  {
+   "id": "starlight-princess-1000-standard-v-ante-v-bonus-buy",
+   "slot": "Starlight Princess 1000",
+   "slot_slug": "starlight-princess-1000",
+   "studio": "Pragmatic Play",
+   "page": "https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy",
+   "published": "2026-12-17",
+   "dataset_digest": "d126df9942b980713da8d46d74a700c0244c73b9db4b7ee5504080a459bd3086",
+   "files": {
+    "folder": "https://slotaudit.com/data/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/",
+    "rounds": "https://slotaudit.com/data/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/rounds.csv",
+    "analysis": "https://slotaudit.com/data/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/analysis.json",
+    "manifest": "https://slotaudit.com/data/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 103.8968,
+     "return_percent_interval_95": [
+      91.6835225,
+      119.14318499999999
+     ]
+    },
+    "ante": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 93.62032,
+     "return_percent_interval_95": [
+      84.647712,
+      102.77818
+     ]
+    },
+    "bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.49,
+     "observed_return_percent": 86.3765,
+     "return_percent_interval_95": [
+      79.1209990668309,
+      95.6417260056565
+     ]
+    }
+   }
+  },
+  {
+   "id": "sugar-rush-1000-spins-v-two-bonus-buys",
+   "slot": "Sugar Rush 1000",
+   "slot_slug": "sugar-rush-1000",
+   "studio": "Pragmatic Play",
+   "page": "https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys",
+   "published": "2026-12-17",
+   "dataset_digest": "833f1e8b095d7df848344445154e8424ed98e22c4ffdb0ebd7b8cf264a11b148",
+   "files": {
+    "folder": "https://slotaudit.com/data/studies/sugar-rush-1000-spins-v-two-bonus-buys/",
+    "rounds": "https://slotaudit.com/data/studies/sugar-rush-1000-spins-v-two-bonus-buys/rounds.csv",
+    "analysis": "https://slotaudit.com/data/studies/sugar-rush-1000-spins-v-two-bonus-buys/analysis.json",
+    "manifest": "https://slotaudit.com/data/studies/sugar-rush-1000-spins-v-two-bonus-buys/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.53,
+     "observed_return_percent": 95.0401,
+     "return_percent_interval_95": [
+      85.17795457134758,
+      107.89188882353797
+     ]
+    },
+    "bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.52,
+     "observed_return_percent": 102.33955,
+     "return_percent_interval_95": [
+      86.89310816102757,
+      118.90598651960784
+     ]
+    },
+    "super_bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.44,
+     "observed_return_percent": 105.28174,
+     "return_percent_interval_95": [
+      91.821596,
+      119.878284
+     ]
+    }
+   }
+  },
+  {
+   "id": "sugar-rush-50000-spins-1000-bonus-buys",
+   "slot": "Sugar Rush",
+   "slot_slug": "sugar-rush",
+   "studio": "Pragmatic Play",
+   "page": "https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys",
+   "published": "2026-12-17",
+   "dataset_digest": "d8286347a2369001d88f58d468ba57fce06cbdd7bfe10745d80211306175db03",
+   "files": {
+    "folder": "https://slotaudit.com/data/studies/sugar-rush-50000-spins-1000-bonus-buys/",
+    "rounds": "https://slotaudit.com/data/studies/sugar-rush-50000-spins-1000-bonus-buys/rounds.csv",
+    "analysis": "https://slotaudit.com/data/studies/sugar-rush-50000-spins-1000-bonus-buys/analysis.json",
+    "manifest": "https://slotaudit.com/data/studies/sugar-rush-50000-spins-1000-bonus-buys/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 103.0785,
+     "return_percent_interval_95": [
+      91.34401982659116,
+      116.45832066787474
+     ]
+    },
+    "bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 86.1401,
+     "return_percent_interval_95": [
+      77.47706460716721,
+      95.59066593905472
+     ]
+    }
+   }
+  },
+  {
+   "id": "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
+   "slot": "Sweet Bonanza 1000",
+   "slot_slug": "sweet-bonanza-1000",
+   "studio": "Pragmatic Play",
+   "page": "https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
+   "published": "2026-12-17",
+   "dataset_digest": "bdc8379f01f5701ca213713ab6d6338a508e4720644da56b9f3fd39684b2fdba",
+   "files": {
+    "folder": "https://slotaudit.com/data/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/",
+    "rounds": "https://slotaudit.com/data/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/rounds.csv",
+    "analysis": "https://slotaudit.com/data/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/analysis.json",
+    "manifest": "https://slotaudit.com/data/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.53,
+     "observed_return_percent": 113.8563,
+     "return_percent_interval_95": [
+      95.12714558958453,
+      139.00563109470292
+     ]
+    },
+    "ante": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 94.72928,
+     "return_percent_interval_95": [
+      87.80324440574779,
+      102.02810278593098
+     ]
+    },
+    "bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.52,
+     "observed_return_percent": 89.11155,
+     "return_percent_interval_95": [
+      79.94135875,
+      99.9113575
+     ]
+    },
+    "super_bonus_buy": {
+     "counted_rounds": 1000,
+     "stated_rtp_percent": 96.55,
+     "observed_return_percent": 98.15019,
+     "return_percent_interval_95": [
+      84.85439775,
+      114.428792
+     ]
+    }
+   }
+  }
+ ]
+}

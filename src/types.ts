@@ -1,0 +1,78 @@
+export interface StudyMode {
+  counted_rounds: number;
+  stated_rtp_percent: number | null;
+  observed_return_percent: number;
+  return_percent_interval_95: [number, number] | null;
+}
+export interface Study {
+  id: string;
+  slot: string;
+  slot_slug: string;
+  studio: string;
+  page: string;
+  published: string;
+  dataset_digest?: string;
+  files: { folder?: string; rounds: string; analysis?: string; manifest?: string };
+  modes: Record<string, StudyMode>;
+}
+export interface StudiesFile { studies: Study[] }
+
+export interface CasinoRow {
+  id: string;
+  checked: string;
+  country: string;
+  country_name: string;
+  regulator: string;
+  casino: string;
+  domain: string;
+  licence_holder: string | null;
+  slot: string;
+  slot_page: string;
+  studio: string;
+  studio_top_rtp: number | null;
+  studio_top_basis: string | null;
+  stated_rtp: number | null;
+  stated_as_printed: string | null;
+  state: string;
+  compared: boolean;
+  below_top: boolean | null;
+  difference_points: number | null;
+  cost_per_100_credits: number | null;
+  stated_is_a_listed_version: boolean | null;
+  own_jackpot: unknown;
+  counted_once_with: string | null;
+  casino_page: string;
+  country_page: string;
+}
+export interface CasinoFile { reading_rules?: string[]; totals?: unknown; figures: CasinoRow[] }
+
+export interface SlotFacts {
+  slug: string;
+  name: string;
+  studio: string;
+  page: string;
+  card?: string | null;
+  stated_rtp: number | null;
+  stated_rtp_versions: number[] | null;
+  stated_rtp_range: string | null;
+  max_win_times_bet: number | null;
+  volatility_in_studio_words: string | null;
+  bonus_buy_price_low: number | null;
+  bonus_buy_price_high: number | null;
+  free_spins_one_in: number | null;
+  hit_rate_percent: number | null;
+  released: string | null;
+  counted_by_slotaudit: boolean;
+  studio_source: string;
+  read_on: string;
+}
+export interface SlotFile { slot: SlotFacts }
+
+export interface SearchIndexSlot { s: string; n: string; p: string }
+export interface SearchIndex { slots: SearchIndexSlot[] }
+
+export interface ToolResult {
+  text: string;
+  data: Record<string, unknown>;
+  isError?: boolean;
+}
