@@ -1,6 +1,6 @@
 # slotaudit-mcp
 
-> DRAFT, nothing here is published yet. The `npx` command below works once the package is on npm.
+Not on npm yet: run it from source (below). The `npx` lines work once the package is published.
 
 A small, read-only [MCP](https://modelcontextprotocol.io) server over [SlotAudit](https://slotaudit.com)'s public slot data. No API key, no account, no write access.
 

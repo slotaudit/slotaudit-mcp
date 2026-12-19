@@ -11,8 +11,9 @@ export const STUDIO_NOTE = "Figures as the studio states them.";
 const SLUG = /^[a-z0-9][a-z0-9-]{0,100}$/;
 const MAX_CANDIDATES = 5;
 
-const num = (n: number | null | undefined, d = 2) => (n == null ? "n/a" : String(Number(n.toFixed(d))));
-const pct = (n: number | null | undefined) => (n == null ? "n/a" : `${Number(n.toFixed(2))}%`);
+const num = (n: number | null | undefined, d = 2) => (n == null ? "not on file" : String(Number(n.toFixed(d))));
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const pct = (n: number | null | undefined) => (n == null ? "not on file" : `${Number(n.toFixed(2))}%`);
 const int = (n: number) => n.toLocaleString("en-US");
 const today = () => new Date().toISOString().slice(0, 10);
 const modeLabel = (m: string) => m.replace(/_/g, " ");
@@ -94,7 +95,7 @@ export async function getSlot(client: SlotAuditClient, slug: string): Promise<To
     `- Bonus buy price: ${s.bonus_buy_price_low != null ? `${s.bonus_buy_price_low}x` + (s.bonus_buy_price_high != null && s.bonus_buy_price_high !== s.bonus_buy_price_low ? ` to ${s.bonus_buy_price_high}x bet` : " bet") : "none stated"}`,
     `- Free spins: ${s.free_spins_one_in != null ? `about 1 in ${int(s.free_spins_one_in)} spins (studio's figure)` : "frequency not stated"}`,
     `- Hit rate: ${s.hit_rate_percent != null ? pct(s.hit_rate_percent) + " (studio's figure)" : "not stated"}`,
-    `- Released: ${s.released ?? "n/a"}`,
+    `- Released: ${s.released ?? "not on file"}`,
   ];
   if (s.counted_by_slotaudit) {
     lines.push(`SlotAudit has also counted this game's rounds in a demo: call get_study with slot_slug "${s.slug}".`);
@@ -164,7 +165,8 @@ export interface Totals {
   figures_read: number;
   figures_compared: number;
   below_top: number;
-  casinos: number;
+  casinos_read: number;
+  casinos_compared: number;
   counted_once_rows_left_out: number;
 }
 export function totalsOf(rows: CasinoRow[]): Totals {
@@ -174,7 +176,8 @@ export function totalsOf(rows: CasinoRow[]): Totals {
     figures_read: counted.length,
     figures_compared: compared.length,
     below_top: compared.filter((r) => r.below_top === true).length,
-    casinos: new Set(counted.map((r) => r.domain)).size,
+    casinos_read: new Set(counted.map((r) => r.domain)).size,
+    casinos_compared: new Set(compared.map((r) => r.domain)).size,
     counted_once_rows_left_out: rows.length - counted.length,
   };
 }
@@ -221,7 +224,7 @@ export async function casinoFigures(
   const cap = (n: number) => `${n}`;
   const lines = [
     `${CASINO_NOTE} Licensed casinos in ${head.country_name} (${head.regulator}), as printed on their own public pages.`,
-    `Country totals (rows marked counted-once left out): ${cap(countryTotals.figures_compared)} figures compared, ${cap(countryTotals.below_top)} below the studio's top figure, across ${countryTotals.casinos} casinos.`,
+    `Country totals (rows marked counted-once left out): figures read at ${plural(countryTotals.casinos_read, "casino")}; ${cap(countryTotals.figures_compared)} compared with the studio's top figure at ${plural(countryTotals.casinos_compared, "casino")}, ${cap(countryTotals.below_top)} below it.`,
   ];
   if (wanted) {
     lines.push(
@@ -233,8 +236,8 @@ export async function casinoFigures(
   for (const r of shown) {
     lines.push(
       `- ${r.casino} (${r.domain}), ${r.slot}: states ${r.stated_as_printed ?? pct(r.stated_rtp)}` +
-        `; studio's top ${r.studio_top_rtp != null ? pct(r.studio_top_rtp) : "n/a"}` +
-        (r.cost_per_100_credits != null && r.below_top ? `; ${num(r.cost_per_100_credits)} credits more average loss per 100 wagered` : "") +
+        `; studio's top ${r.studio_top_rtp != null ? pct(r.studio_top_rtp) : "not on file"}` +
+        (r.cost_per_100_credits != null && r.below_top ? `; ${num(r.cost_per_100_credits)} credit${r.cost_per_100_credits === 1 ? "" : "s"} more average loss per 100 wagered, over a long run` : "") +
         `; read ${r.checked}; ${r.casino_page}` + (r.counted_once_with ? ` (counted once with ${r.counted_once_with})` : ""),
     );
   }
@@ -270,7 +273,7 @@ export async function listMarkets(client: SlotAuditClient): Promise<ToolResult> 
   })).sort((a, b) => a.country_name.localeCompare(b.country_name));
   const dates = dateRange(file.figures);
   const text = `${CASINO_NOTE} Countries with casino-stated RTP figures:\n` +
-    markets.map((m) => `- ${m.country_name} (${m.country}), ${m.regulator}: ${m.figures_compared} figures compared, ${m.below_top} below the studio's top figure, ${m.casinos} casinos; read ${m.read_dates.join(" to ")}; ${m.page}`).join("\n") +
+    markets.map((m) => `- ${m.country_name} (${m.country}), ${m.regulator}: figures read at ${plural(m.casinos_read, "casino")}; ${m.figures_compared} compared at ${plural(m.casinos_compared, "casino")}, ${m.below_top} below the studio's top figure; read ${m.read_dates.join(" to ")}; ${m.page}`).join("\n") +
     footer(["https://slotaudit.com/casinos", ...markets.map((m) => m.page)], dates.map((d) => `read ${d}`));
   return { text, data: { note: CASINO_NOTE, markets, read_dates: dates, source: "https://slotaudit.com/casinos" } };
 }
