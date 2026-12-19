@@ -2,7 +2,7 @@
 
 Not on npm yet: run it from source (below). The `npx` lines work once the package is published.
 
-A small, read-only [MCP](https://modelcontextprotocol.io) server over [SlotAudit](https://slotaudit.com)'s public slot data. No API key, no account, no write access.
+A small, read-only [MCP](https://modelcontextprotocol.io) server over the public data of SlotAudit (https://slotaudit.com/data): slot figures as studios state them, counted study results and the RTP licensed casinos state. No API key, no account, no write access.
 
 It keeps three kinds of figures apart, and says which one you are looking at:
 
@@ -71,6 +71,19 @@ npm run build
 
 `test/fixtures/` holds studies and casino rows built from real SlotAudit files; the slot files under `test/fixtures/data/v1/slots/` are invented test values.
 
+## Related
+
+- [slotaudit-data](https://github.com/slotaudit/slotaudit-data): every counted round of every study and the casino table (CC BY 4.0)
+- [rtp-changelog](https://github.com/slotaudit/rtp-changelog): the dated record of what casinos state, one file per casino
+- [slotauditr](https://github.com/slotaudit/slotauditr): an R package to load the rounds and replay them as sessions
+- [open-rtp-spec](https://github.com/slotaudit/open-rtp-spec): a draft format in which a casino could publish the RTP version it runs
+
+All of them come from https://slotaudit.com, organisation https://github.com/slotaudit.
+
 ## Licence and credit
 
 Code: MIT, see `LICENSE`. Data credit: **SlotAudit, https://slotaudit.com**.
+
+## How to cite
+
+The tool: SlotAudit, *slotaudit-mcp 0.1.0*, https://github.com/slotaudit/slotaudit-mcp (`CITATION.cff`). A figure: the slotaudit.com page each answer names, with its date.
