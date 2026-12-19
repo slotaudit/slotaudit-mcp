@@ -113,6 +113,8 @@ const studyData = (st: Study, client: SlotAuditClient) => ({
   modes: Object.entries(st.modes).map(([mode, m]) => ({
     mode, counted_rounds: m.counted_rounds, counted_return_percent: m.observed_return_percent,
     interval_95_percent: m.return_percent_interval_95, studio_stated_rtp_percent: m.stated_rtp_percent,
+    middle_100_spin_return_percent: m.middle_100_spin_return_percent ?? null,
+    share_of_100_spin_stretches_ahead: m.share_of_100_spin_stretches_ahead ?? null,
   })),
 });
 
@@ -136,7 +138,8 @@ export async function getStudy(client: SlotAuditClient, key: string): Promise<To
       lines.push(
         `- ${modeLabel(mode)}: ${int(m.counted_rounds)} counted rounds, counted return ${pct(m.observed_return_percent)}` +
           (m.return_percent_interval_95 ? ` (95% interval ${num(m.return_percent_interval_95[0])}% to ${pct(m.return_percent_interval_95[1])})` : "") +
-          `; studio states ${pct(m.stated_rtp_percent)}`,
+          `; studio states ${pct(m.stated_rtp_percent)}` +
+          (m.middle_100_spin_return_percent != null ? `; the middle 100-spin stretch gave back ${m.middle_100_spin_return_percent}% of its stake` + (m.share_of_100_spin_stretches_ahead != null ? ` and ${Math.round(m.share_of_100_spin_stretches_ahead * 100)}% of 100-spin stretches ended ahead` : "") : ""),
       );
     }
     lines.push(`Every round: ${client.url(st.files.rounds)}`);

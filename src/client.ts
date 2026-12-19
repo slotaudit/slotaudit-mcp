@@ -36,7 +36,8 @@ export class SlotAuditClient {
 
   constructor(opts: ClientOptions = {}) {
     this.baseUrl = (opts.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
-    this.ttlMs = opts.ttlMs ?? 10 * 60 * 1000;
+    // The data page asks clients to fetch a file at most once an hour.
+    this.ttlMs = opts.ttlMs ?? 60 * 60 * 1000;
     this.timeoutMs = opts.timeoutMs ?? 15_000;
     this.fetchImpl = opts.fetchImpl ?? fetch;
     this.now = opts.now ?? Date.now;

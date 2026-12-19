@@ -6,6 +6,17 @@ const [studiesDir, monitorFile, indexFile] = process.argv.slice(2);
 const out = "test/fixtures";
 const BASE = "https://slotaudit.com";
 
+// The pages' rule: consecutive runs of 100 paid rounds of one mode, file order, median with linear interpolation.
+function middleOf(file, mode, base) {
+  const rows = fs.readFileSync(file, "utf8").trim().split(/\r?\n/).slice(1).map((l) => l.split(",")).filter((c) => c[0] === mode).map((c) => ({ cost: Number(c[3]), paid: Number(c[4]) }));
+  if (rows[0].cost >= 10 * base) return { middle_100_spin_return_percent: null, share_of_100_spin_stretches_ahead: null };
+  const out = [];
+  for (let i = 0; i + 100 <= rows.length; i += 100) { let c = 0, p = 0; for (let j = i; j < i + 100; j++) { c += rows[j].cost; p += rows[j].paid; } out.push(100 * p / c); }
+  out.sort((a, b) => a - b);
+  const at = (out.length - 1) / 2, lo = Math.floor(at), median = out[lo] + (out[Math.ceil(at)] - out[lo]) * (at - lo);
+  return { middle_100_spin_return_percent: Math.round(median), share_of_100_spin_stretches_ahead: Number((out.filter((v) => v >= 100).length / out.length).toFixed(4)) };
+}
+
 const studies = [];
 for (const id of fs.readdirSync(studiesDir).sort()) {
   const dir = path.join(studiesDir, id);
@@ -22,6 +33,7 @@ for (const id of fs.readdirSync(studiesDir).sort()) {
       stated_rtp_percent: Number(manifest.measurement.rtp.percentByMode[mode]),
       observed_return_percent: m.observedReturnPercent,
       return_percent_interval_95: m.returnPercentInterval95,
+      ...middleOf(path.join(dir, "rounds.csv"), mode, Number(manifest.cohorts.baseStake)),
     };
   }
   studies.push({

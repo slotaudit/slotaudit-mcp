@@ -48,7 +48,7 @@ From source: `npm install && npm run build && node dist/index.js`.
 |---|---|---|
 | `SLOTAUDIT_BASE_URL` | `https://slotaudit.com` | Where the data is read from. Mainly for tests. |
 
-Responses are cached in memory for 10 minutes, requests time out after 15 seconds, and the user agent is `slotaudit-mcp/0.1 (+https://slotaudit.com/data)`.
+Responses are cached in memory for 60 minutes, because https://slotaudit.com/data asks clients to fetch a file at most once an hour; requests time out after 15 seconds, and the user agent is `slotaudit-mcp/0.1 (+https://slotaudit.com/data)`.
 
 ## Data sources
 

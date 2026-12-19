@@ -3,6 +3,10 @@ export interface StudyMode {
   stated_rtp_percent: number | null;
   observed_return_percent: number;
   return_percent_interval_95: [number, number] | null;
+  /** The page's headline: the middle 100-spin stretch, whole percent as printed; null for bought features. */
+  middle_100_spin_return_percent?: number | null;
+  /** Share of 100-spin stretches that ended ahead, 0 to 1; null for bought features. */
+  share_of_100_spin_stretches_ahead?: number | null;
 }
 export interface Study {
   id: string;

@@ -80,6 +80,9 @@ test("get_study: by slot slug, counted figures per mode with rounds.csv", async 
   assert.match(r.text, /50,000 counted rounds/);
   assert.match(r.text, /bonus buy: 1,000 counted rounds/);
   assert.match(r.text, /published 2026-12-17/);
+  assert.match(r.text, /- standard: [^\n]*the middle 100-spin stretch gave back 79% of its stake and 24% of 100-spin stretches ended ahead/i);
+  const modes = s.modes as { mode: string; middle_100_spin_return_percent: number | null }[];
+  assert.equal(modes.find((m) => m.mode === "bonus_buy")?.middle_100_spin_return_percent, null);
   assert.ok(hasUrlAndDate(r.text));
 });
 
