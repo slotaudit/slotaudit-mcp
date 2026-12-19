@@ -8,6 +8,7 @@ doi: 10.5281/zenodo.25420244
 authors:
   - family-names: Karajanov
     given-names: Matze
+    orcid: "https://orcid.org/0009-0004-4790-4717"
     affiliation: SlotAudit
     website: https://slotaudit.com
 license: MIT

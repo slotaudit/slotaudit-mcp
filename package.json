@@ -21,7 +21,7 @@
     "node": ">=18"
   },
   "license": "MIT",
-  "author": "Matze Karajanov",
+  "author": "Matze Karajanov (https://orcid.org/0009-0004-4790-4717)",
   "homepage": "https://slotaudit.com/data",
   "mcpName": "io.github.slotaudit/slotaudit-mcp",
   "dependencies": {
