@@ -78,7 +78,7 @@ npm run build
 - [slotauditr](https://github.com/slotaudit/slotauditr): an R package to load the rounds and replay them as sessions
 - [open-rtp-spec](https://github.com/slotaudit/open-rtp-spec): a draft format in which a casino could publish the RTP version it runs
 
-All of them come from https://slotaudit.com, organisation https://github.com/slotaudit.
+All of them come from https://slotaudit.com, organisation https://github.com/slotaudit. The counted rounds and summary.csv are also on Kaggle: https://www.kaggle.com/datasets/matzekarajanov/slotaudit-counted-slot-rounds.
 
 ## Licence and credit
 
