@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Matzedoon/slotaudit-mcp",
+  "name": "io.github.slotaudit/slotaudit-mcp",
   "description": "Read-only slot data from SlotAudit: studio-stated figures, counted study results, casino-stated RTP.",
   "repository": {
-    "url": "https://github.com/Matzedoon/slotaudit-mcp",
+    "url": "https://github.com/slotaudit/slotaudit-mcp",
     "source": "github"
   },
   "version": "0.1.0",

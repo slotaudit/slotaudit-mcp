@@ -23,7 +23,7 @@
   "license": "MIT",
   "author": "Matze Karajanov",
   "homepage": "https://slotaudit.com/data",
-  "mcpName": "io.github.Matzedoon/slotaudit-mcp",
+  "mcpName": "io.github.slotaudit/slotaudit-mcp",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.6.7"
