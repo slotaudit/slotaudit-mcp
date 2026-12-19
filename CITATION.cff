@@ -4,6 +4,7 @@ type: software
 title: "slotaudit-mcp: a read-only MCP server over SlotAudit's public data"
 version: "0.1.0"
 date-released: 2026-12-19
+doi: 10.5281/zenodo.25420244
 authors:
   - family-names: Karajanov
     given-names: Matze

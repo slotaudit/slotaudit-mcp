@@ -86,4 +86,4 @@ Code: MIT, see `LICENSE`. Data credit: **SlotAudit, https://slotaudit.com**.
 
 ## How to cite
 
-The tool: SlotAudit, *slotaudit-mcp 0.1.0*, https://github.com/slotaudit/slotaudit-mcp (`CITATION.cff`). A figure: the slotaudit.com page each answer names, with its date.
+The tool: SlotAudit, *slotaudit-mcp 0.1.0*, https://github.com/slotaudit/slotaudit-mcp, https://doi.org/10.5281/zenodo.25420244 (`CITATION.cff`). A figure: the slotaudit.com page each answer names, with its date.
