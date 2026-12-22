@@ -1,7 +1,5 @@
 # slotaudit-mcp
 
-Not on npm yet: run it from source (below). The `npx` lines work once the package is published.
-
 A small, read-only [MCP](https://modelcontextprotocol.io) server over the public data of SlotAudit (https://slotaudit.com/data): slot figures as studios state them, counted study results and the RTP licensed casinos state. No API key, no account, no write access.
 
 It keeps three kinds of figures apart, and says which one you are looking at:
@@ -24,23 +22,29 @@ Every answer carries the slotaudit.com page(s) and the reading or publication da
 
 ## Install
 
+The server is in the official MCP Registry as `io.github.slotaudit/slotaudit-mcp`. Its package is the MCP bundle `slotaudit-mcp-0.1.0.mcpb` on the [v0.1.0 release](https://github.com/slotaudit/slotaudit-mcp/releases/tag/v0.1.0); clients that take MCP bundles, such as Claude Desktop, install it from that file.
+
+From source, with Node.js 18 or later:
+
 ```bash
-npx -y slotaudit-mcp
+git clone https://github.com/slotaudit/slotaudit-mcp
+cd slotaudit-mcp
+npm install && npm run build
 ```
 
-Claude Desktop (`claude_desktop_config.json`), and the same shape for most MCP clients:
+Then point the client at the built server. Claude Desktop (`claude_desktop_config.json`), and the same shape for most MCP clients:
 
 ```json
 {
   "mcpServers": {
-    "slotaudit": { "command": "npx", "args": ["-y", "slotaudit-mcp"] }
+    "slotaudit": { "command": "node", "args": ["/path/to/slotaudit-mcp/dist/index.js"] }
   }
 }
 ```
 
-Claude Code: `claude mcp add slotaudit -- npx -y slotaudit-mcp`
+Claude Code: `claude mcp add slotaudit -- node /path/to/slotaudit-mcp/dist/index.js`
 
-From source: `npm install && npm run build && node dist/index.js`.
+The package is not on npm, so `npx slotaudit-mcp` does not work.
 
 ## Configuration
 
