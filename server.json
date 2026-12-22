@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.slotaudit/slotaudit-mcp",
+  "title": "SlotAudit",
+  "description": "Read-only slot data from SlotAudit: studio-stated figures, counted study results, casino-stated RTP.",
+  "repository": {
+    "url": "https://github.com/slotaudit/slotaudit-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://slotaudit.com/data",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/slotaudit/slotaudit-mcp/releases/download/v0.1.0/slotaudit-mcp-0.1.0.mcpb",
+      "fileSha256": "set by .github/workflows/mcp-registry.yml from the bundle it uploads",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
