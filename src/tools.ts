@@ -143,7 +143,7 @@ export async function getStudy(client: SlotAuditClient, key: string): Promise<To
           (m.middle_100_spin_return_percent != null ? `; the middle 100-spin stretch gave back ${m.middle_100_spin_return_percent}% of its stake` + (m.share_of_100_spin_stretches_ahead != null ? ` and ${Math.round(m.share_of_100_spin_stretches_ahead * 100)}% of 100-spin stretches ended ahead` : "") : ""),
       );
     }
-    lines.push(`Every round: ${client.url(st.files.rounds)}`);
+    lines.push(`Every counted round: ${client.url(st.files.rounds)}`);
     return lines.join("\n");
   });
   const text = `${STUDY_NOTE}\n\n${blocks.join("\n\n")}` +
