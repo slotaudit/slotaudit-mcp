@@ -7,14 +7,15 @@ It keeps three kinds of figures apart, and says which one you are looking at:
 | Kind | Tool | What it is |
 |---|---|---|
 | Stated by the studio | `get_slot` | The figures the studio publishes (RTP versions, volatility, max win, bonus buy price). Not measured. |
-| Counted by SlotAudit | `get_study` | Rounds counted in the studio's demo. One sample, not proof of the game's true return. |
+| Counted by SlotAudit | `list_studies`, `get_study` | Rounds counted in the studio's demo. One sample, not proof of the game's true return. |
 | Stated by the casino | `casino_figures` | The RTP a licensed casino prints on its own public page, read on a date. Not measured. |
 
 ## Tools
 
 - `find_slot` `{query}`: a slot name to at most 5 candidate slugs (name, studio, slotaudit.com page).
 - `get_slot` `{slug}`: the studio's stated figures with page, studio source and read date. If SlotAudit counted the game it points to `get_study`. An unknown slug answers "SlotAudit has no page for it".
-- `get_study` `{study}`: a slot slug or study id. Counted return per mode (standard, ante, bonus buy, super bonus buy), counted rounds, 95% interval, the studio's stated RTP for that mode, publication date, study page and the `rounds.csv` URL.
+- `list_studies`: every counted study, newest first, with the slot's slug, the counted rounds per mode, the publication date and the study page. It leaves the returns out: one sample per game is no basis for ranking games.
+- `get_study` `{study}`: a slot slug or study id. Counted return per mode (standard, ante, bonus buy, super bonus buy), counted rounds, 95% interval, the RTP the demo states for that mode, publication date, study page and the `rounds.csv` URL.
 - `casino_figures` `{country, slot_slug?, limit?}`: what licensed casinos in that country state, with the studio's top figure, read date and casino page. Country totals (figures compared, below the studio's top figure) are computed from the rows; rows marked as counted once with another are left out of totals.
 - `list_markets`: the countries with figures, counts and their slotaudit.com pages.
 
@@ -22,7 +23,7 @@ Every answer carries the slotaudit.com page(s) and the reading or publication da
 
 ## Install
 
-The server is in the official MCP Registry as `io.github.slotaudit/slotaudit-mcp`. Its package is the MCP bundle `slotaudit-mcp-0.1.0.mcpb` on the [v0.1.0 release](https://github.com/slotaudit/slotaudit-mcp/releases/tag/v0.1.0); clients that take MCP bundles, such as Claude Desktop, install it from that file.
+The server is in the official MCP Registry as `io.github.slotaudit/slotaudit-mcp`. Its package is the MCP bundle `slotaudit-mcp-0.2.0.mcpb` on the [v0.2.0 release](https://github.com/slotaudit/slotaudit-mcp/releases/tag/v0.2.0); clients that take MCP bundles, such as Claude Desktop, install it from that file.
 
 From source, with Node.js 18 or later:
 
@@ -52,7 +53,7 @@ The package is not on npm, so `npx slotaudit-mcp` does not work.
 |---|---|---|
 | `SLOTAUDIT_BASE_URL` | `https://slotaudit.com` | Where the data is read from. Mainly for tests. |
 
-Responses are cached in memory for 60 minutes, because https://slotaudit.com/data asks clients to fetch a file at most once an hour; requests time out after 15 seconds, and the user agent is `slotaudit-mcp/0.1 (+https://slotaudit.com/data)`.
+Responses are cached in memory for 60 minutes, because https://slotaudit.com/data asks clients to fetch a file at most once an hour; requests time out after 15 seconds, and the user agent is `slotaudit-mcp/0.2 (+https://slotaudit.com/data)`.
 
 ## Data sources
 
@@ -60,8 +61,8 @@ Read from `https://slotaudit.com`: `/data/v1/studies.json`, `/data/v1/casino-fig
 
 ## Limits
 
-- Three kinds of figure, never mixed: a studio's RTP is the studio's own statement; a SlotAudit study is one demo sample with an interval; a casino figure is what a page printed on a day.
-- There is no slot catalogue: you can look a slot up by name (at most 5 candidates) or slug, never list every slot. A slug with no page means SlotAudit has nothing on it.
+- Three kinds of figure, never mixed: a studio's RTP is the studio's own statement; a SlotAudit study is one demo sample with an interval, and that interval misses the true value more often than its 95% says (tested on these rounds: nearer one time in ten, https://slotaudit.com/methodology); a casino figure is what a page printed on a day.
+- There is no slot catalogue: you can look a slot up by name (at most 5 candidates) or slug, never list every slot. `list_studies` names only the slots SlotAudit has counted. A slug with no page means SlotAudit has nothing on it.
 - Casino figures cover the countries `list_markets` returns, as read on the dates given.
 - Nothing here is gambling advice.
 
@@ -90,4 +91,4 @@ Code: MIT, see `LICENSE`. Data credit: **SlotAudit, https://slotaudit.com**.
 
 ## How to cite
 
-The tool: SlotAudit, *slotaudit-mcp 0.1.0*, https://github.com/slotaudit/slotaudit-mcp, https://doi.org/10.5281/zenodo.25420244 (`CITATION.cff`). A figure: the slotaudit.com page each answer names, with its date.
+The tool: SlotAudit, *slotaudit-mcp 0.2.0*, https://github.com/slotaudit/slotaudit-mcp, https://doi.org/10.5281/zenodo.25420244 (`CITATION.cff`). A figure: the slotaudit.com page each answer names, with its date.

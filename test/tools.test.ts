@@ -2,8 +2,8 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { SlotAuditClient, NotFoundError, SlotAuditError } from "../src/client.js";
-import { casinoFigures, findSlot, getSlot, getStudy, listMarkets, totalsOf, STUDY_NOTE, CASINO_NOTE } from "../src/tools.js";
-import type { CasinoFile } from "../src/types.js";
+import { casinoFigures, findSlot, getSlot, getStudy, listMarkets, listStudies, totalsOf, STUDY_NOTE, RANGE_NOTE, NO_RANKING_NOTE, CASINO_NOTE } from "../src/tools.js";
+import type { CasinoFile, StudiesFile } from "../src/types.js";
 import { startFixtureServer, type FixtureServer } from "./helpers.js";
 
 let fx: FixtureServer;
@@ -44,7 +44,7 @@ test("get_slot: studio figures with page, source and read date", async () => {
   const r = await getSlot(client, "gates-of-olympus-1000");
   assert.equal(r.data.found, true);
   assert.match(r.text, /Figures as the studio states them/);
-  assert.match(r.text, /get_study/); // counted_by_slotaudit true
+  assert.match(r.text, /call get_study with study "gates-of-olympus-1000"/); // counted_by_slotaudit true
   assert.match(r.text, /studio figures read on 2026-12-16/);
   assert.match(r.text, /pragmaticplay\.com/);
   assert.ok(hasUrlAndDate(r.text));
@@ -71,12 +71,48 @@ test("get_slot: path-traversal style slugs are rejected before any request", asy
   assert.equal(fx.hits.size, 0);
 });
 
+const studiesFile = JSON.parse(fs.readFileSync("test/fixtures/data/v1/studies.json", "utf8")) as StudiesFile;
+
+test("list_studies: every study once, newest first, with its rounds per way of playing", async () => {
+  const r = await listStudies(client);
+  const list = r.data.studies as { id: string; slot_slug: string; published: string; page: string; counted_rounds: number; modes: { mode: string; counted_rounds: number }[] }[];
+  assert.deepEqual(list.map((s) => s.id).sort(), studiesFile.studies.map((s) => s.id).sort());
+  assert.deepEqual(list.map((s) => s.published), list.map((s) => s.published).sort().reverse());
+  let all = 0;
+  for (const s of list) {
+    const source = studiesFile.studies.find((x) => x.id === s.id)!;
+    const rounds = Object.values(source.modes).reduce((sum, m) => sum + m.counted_rounds, 0);
+    all += rounds;
+    assert.equal(s.counted_rounds, rounds, s.id);
+    assert.deepEqual(s.modes.map((m) => m.mode), Object.keys(source.modes));
+    assert.ok(r.text.includes(`slug ${s.slot_slug}: `) && r.text.includes(`published ${s.published}; ${s.page}`), s.id);
+  }
+  assert.equal(r.data.counted_rounds, all);
+  assert.ok(r.text.startsWith(`Studies published by SlotAudit: ${list.length}, with ${all.toLocaleString("en-US")} counted rounds.`), r.text);
+  assert.match(r.text, /50,000 standard, 50,000 ante, 1,000 bonus buy, 1,000 super bonus buy; published 2026-12-17/);
+  assert.ok(hasUrlAndDate(r.text));
+});
+
+test("list_studies: gives no return, and says why", async () => {
+  const r = await listStudies(client);
+  assert.ok(r.text.includes(NO_RANKING_NOTE) && r.text.includes(STUDY_NOTE));
+  assert.doesNotMatch(r.text, /%/);
+  assert.doesNotMatch(JSON.stringify(r.data), /percent|interval|rtp/i);
+});
+
+test("list_studies: every slug it names is one get_study knows", async () => {
+  for (const s of (await listStudies(client)).data.studies as { slot_slug: string }[]) {
+    assert.equal((await getStudy(client, s.slot_slug)).data.found, true, s.slot_slug);
+  }
+});
+
 test("get_study: by slot slug, counted figures per mode with rounds.csv", async () => {
   const r = await getStudy(client, "sweet-bonanza-1000");
   const s = (r.data.studies as { modes: unknown[]; rounds_csv: string; published: string; page: string }[])[0]!;
   assert.equal(s.modes.length, 4);
   assert.match(s.rounds_csv, /rounds\.csv$/);
   assert.match(r.text, new RegExp(STUDY_NOTE.replace(/[.]/g, "\\.")));
+  assert.ok(r.text.includes(RANGE_NOTE));
   assert.match(r.text, /50,000 counted rounds/);
   assert.match(r.text, /bonus buy: 1,000 counted rounds/);
   assert.match(r.text, /published 2026-12-17/);
@@ -93,7 +129,17 @@ test("get_study: by study id; unknown key says no study", async () => {
   const none = await getStudy(client, "no-such-slot");
   assert.equal(none.data.found, false);
   assert.match(none.text, /no counted study/);
+  assert.match(none.text, /list_studies/);
   assert.ok(hasUrlAndDate(none.text));
+});
+
+test("get_study: where the demo states no RTP it says so, and never 'not on file'", async () => {
+  const one = structuredClone(studiesFile.studies[0]!);
+  for (const m of Object.values(one.modes)) m.stated_rtp_percent = null;
+  const c = new SlotAuditClient({ baseUrl: "http://fixture.invalid", fetchImpl: async () => new Response(JSON.stringify({ studies: [one] })) });
+  const r = await getStudy(c, one.id);
+  assert.match(r.text, /the demo states no RTP for this way of playing \(get_slot has the studio's figure for the slot\)/);
+  assert.doesNotMatch(r.text, /studio states|not on file/);
 });
 
 const figures = JSON.parse(fs.readFileSync("test/fixtures/data/v1/casino-figures.json", "utf8")) as CasinoFile;

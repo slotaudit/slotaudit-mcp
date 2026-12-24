@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "slotaudit-mcp",
   "display_name": "SlotAudit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only slot data from SlotAudit: studio-stated figures, counted study results, casino-stated RTP.",
   "author": {
     "name": "Matze Karajanov",
@@ -29,6 +29,7 @@
   "tools": [
     { "name": "find_slot", "description": "Find a slot by name" },
     { "name": "get_slot", "description": "Studio-stated figures for one slot" },
+    { "name": "list_studies", "description": "The slots SlotAudit has counted" },
     { "name": "get_study", "description": "SlotAudit's counted study of a slot" },
     { "name": "casino_figures", "description": "RTP figures licensed casinos state" },
     { "name": "list_markets", "description": "Countries with casino-stated figures" }

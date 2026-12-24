@@ -32,7 +32,7 @@ test("built server speaks MCP over stdio: initialize, tools/list, tools/call", a
     send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
     const list = await wait(2);
     const names = list.result.tools.map((t: { name: string }) => t.name).sort();
-    assert.deepEqual(names, ["casino_figures", "find_slot", "get_slot", "get_study", "list_markets"]);
+    assert.deepEqual(names, ["casino_figures", "find_slot", "get_slot", "get_study", "list_markets", "list_studies"]);
     for (const t of list.result.tools) assert.equal(t.annotations.readOnlyHint, true);
     send({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "get_slot", arguments: { slug: "starburst" } } });
     const call = await wait(3);

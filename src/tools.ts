@@ -5,6 +5,10 @@ import type {
 
 export const STUDY_NOTE =
   "Counted in the studio's demo: one sample, not proof of the game's true return.";
+export const RANGE_NOTE =
+  "A 95% range should miss the true value one time in twenty. Tested on these rounds it is nearer one in ten, and a miss nearly always sits too low (https://slotaudit.com/methodology).";
+export const NO_RANKING_NOTE =
+  "The returns are not in this list: one sample per game is no basis for ranking games. get_study gives them, each with its range.";
 export const CASINO_NOTE = "Stated by the casino, not measured.";
 export const STUDIO_NOTE = "Figures as the studio states them.";
 
@@ -98,13 +102,38 @@ export async function getSlot(client: SlotAuditClient, slug: string): Promise<To
     `- Released: ${s.released ?? "not on file"}`,
   ];
   if (s.counted_by_slotaudit) {
-    lines.push(`SlotAudit has also counted this game's rounds in a demo: call get_study with slot_slug "${s.slug}".`);
+    lines.push(`SlotAudit has also counted this game's rounds in a demo: call get_study with study "${s.slug}".`);
   } else {
     lines.push("SlotAudit has not counted this game's rounds.");
   }
   lines.push(`Studio source: ${s.studio_source}`);
   const text = lines.join("\n") + footer([s.page, s.studio_source], [`studio figures read on ${s.read_on}`]);
   return { text, data: { found: true, note: STUDIO_NOTE, ...file.slot } as unknown as Record<string, unknown> };
+}
+
+// ---------- list_studies ----------
+async function loadStudies(client: SlotAuditClient): Promise<Study[]> {
+  const file = await client.getJson<StudiesFile>("/data/v1/studies.json");
+  if (!file || !Array.isArray(file.studies)) throw new SlotAuditError("SlotAudit's studies file has an unexpected shape.");
+  return file.studies;
+}
+
+export async function listStudies(client: SlotAuditClient): Promise<ToolResult> {
+  const studies = (await loadStudies(client))
+    .map((s) => {
+      const modes = Object.entries(s.modes).map(([mode, m]) => ({ mode, counted_rounds: m.counted_rounds }));
+      return {
+        id: s.id, slot: s.slot, slot_slug: s.slot_slug, studio: s.studio, page: s.page, published: s.published,
+        counted_rounds: modes.reduce((sum, m) => sum + m.counted_rounds, 0), modes,
+      };
+    })
+    .sort((a, b) => b.published.localeCompare(a.published) || a.slot.localeCompare(b.slot));
+  const rounds = studies.reduce((sum, s) => sum + s.counted_rounds, 0);
+  const lines = studies.map((s) =>
+    `- ${s.slot} (${s.studio}), slug ${s.slot_slug}: ${s.modes.map((m) => `${int(m.counted_rounds)} ${modeLabel(m.mode)}`).join(", ")}; published ${s.published}; ${s.page}`);
+  const text = `Studies published by SlotAudit: ${studies.length}, with ${int(rounds)} counted rounds. ${STUDY_NOTE}\n${NO_RANKING_NOTE}\n${lines.join("\n")}` +
+    footer(["https://slotaudit.com/studies"], studies.length ? [`newest study published ${studies[0]!.published}`] : [`checked ${today()}`]);
+  return { text, data: { note: `${STUDY_NOTE} ${NO_RANKING_NOTE}`, studies_published: studies.length, counted_rounds: rounds, studies, source: "https://slotaudit.com/studies" } };
 }
 
 // ---------- get_study ----------
@@ -121,14 +150,13 @@ const studyData = (st: Study, client: SlotAuditClient) => ({
 
 export async function getStudy(client: SlotAuditClient, key: string): Promise<ToolResult> {
   const k = key.trim().toLowerCase();
-  const file = await client.getJson<StudiesFile>("/data/v1/studies.json");
-  if (!file || !Array.isArray(file.studies)) throw new SlotAuditError("SlotAudit's studies file has an unexpected shape.");
-  let hits = file.studies.filter((s) => s.id.toLowerCase() === k);
-  if (!hits.length) hits = file.studies.filter((s) => s.slot_slug.toLowerCase() === k);
+  const studies = await loadStudies(client);
+  let hits = studies.filter((s) => s.id.toLowerCase() === k);
+  if (!hits.length) hits = studies.filter((s) => s.slot_slug.toLowerCase() === k);
   hits.sort((a, b) => b.published.localeCompare(a.published));
   if (!hits.length) {
     return {
-      text: `SlotAudit has no counted study for "${key}". Try get_slot for the studio's stated figures.` +
+      text: `SlotAudit has no counted study for "${key}". list_studies names the slots that were counted; get_slot gives the studio's stated figures.` +
         footer(["https://slotaudit.com/studies"], [`checked ${today()}`]),
       data: { found: false, key, source: "https://slotaudit.com/studies", checked_on: today() },
     };
@@ -139,16 +167,16 @@ export async function getStudy(client: SlotAuditClient, key: string): Promise<To
       lines.push(
         `- ${modeLabel(mode)}: ${int(m.counted_rounds)} counted rounds, counted return ${pct(m.observed_return_percent)}` +
           (m.return_percent_interval_95 ? ` (95% interval ${num(m.return_percent_interval_95[0])}% to ${pct(m.return_percent_interval_95[1])})` : "") +
-          `; studio states ${pct(m.stated_rtp_percent)}` +
+          (m.stated_rtp_percent != null ? `; studio states ${pct(m.stated_rtp_percent)}` : "; the demo states no RTP for this way of playing (get_slot has the studio's figure for the slot)") +
           (m.middle_100_spin_return_percent != null ? `; the middle 100-spin stretch gave back ${m.middle_100_spin_return_percent}% of its stake` + (m.share_of_100_spin_stretches_ahead != null ? ` and ${Math.round(m.share_of_100_spin_stretches_ahead * 100)}% of 100-spin stretches ended ahead` : "") : ""),
       );
     }
     lines.push(`Every counted round: ${client.url(st.files.rounds)}`);
     return lines.join("\n");
   });
-  const text = `${STUDY_NOTE}\n\n${blocks.join("\n\n")}` +
+  const text = `${STUDY_NOTE} ${RANGE_NOTE}\n\n${blocks.join("\n\n")}` +
     footer(hits.map((h) => h.page), hits.map((h) => `published ${h.published}`));
-  return { text, data: { found: true, note: STUDY_NOTE, studies: hits.map((h) => studyData(h, client)) } };
+  return { text, data: { found: true, note: `${STUDY_NOTE} ${RANGE_NOTE}`, studies: hits.map((h) => studyData(h, client)) } };
 }
 
 // ---------- casino helpers ----------

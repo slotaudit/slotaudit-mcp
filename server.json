@@ -8,11 +8,11 @@
     "source": "github"
   },
   "websiteUrl": "https://slotaudit.com/data",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/slotaudit/slotaudit-mcp/releases/download/v0.1.0/slotaudit-mcp-0.1.0.mcpb",
+      "identifier": "https://github.com/slotaudit/slotaudit-mcp/releases/download/v0.2.0/slotaudit-mcp-0.2.0.mcpb",
       "fileSha256": "a129ce0b4d5726ae386cfe289cd8ed931edddbbc476775f76d3fa2ee0ef8c460",
       "transport": {
         "type": "stdio"

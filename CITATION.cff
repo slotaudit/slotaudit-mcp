@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below; for a figure, cite the slotaudit.com page the answer names."
 type: software
 title: "slotaudit-mcp: a read-only MCP server over SlotAudit's public data"
-version: "0.1.0"
-date-released: 2026-12-19
+version: "0.2.0"
+date-released: 2026-12-24
 doi: 10.5281/zenodo.25420244
 authors:
   - family-names: Karajanov
@@ -14,7 +14,7 @@ authors:
 license: MIT
 url: "https://slotaudit.com/data"
 repository-code: "https://github.com/slotaudit/slotaudit-mcp"
-abstract: "A read-only Model Context Protocol server over the public data of SlotAudit (https://slotaudit.com/data): slot figures as studios state them, counted study results and the RTP licensed casinos state. Five tools, no key; every answer carries the slotaudit.com page and the date."
+abstract: "A read-only Model Context Protocol server over the public data of SlotAudit (https://slotaudit.com/data): slot figures as studios state them, counted study results and the RTP licensed casinos state. Six tools, no key; every answer carries the slotaudit.com page and the date."
 keywords:
   - "Model Context Protocol"
   - "MCP"

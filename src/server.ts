@@ -1,10 +1,10 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { SlotAuditClient } from "./client.js";
-import { casinoFigures, findSlot, getSlot, getStudy, listMarkets } from "./tools.js";
+import { casinoFigures, findSlot, getSlot, getStudy, listMarkets, listStudies } from "./tools.js";
 import type { ToolResult } from "./types.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 async function run(fn: () => Promise<ToolResult>) {
   try {
@@ -34,10 +34,17 @@ export function createServer(client: SlotAuditClient): McpServer {
     annotations,
   }, ({ slug }) => run(() => getSlot(client, slug)));
 
+  server.registerTool("list_studies", {
+    title: "Slots SlotAudit has counted",
+    description: "Every counted study SlotAudit has published, newest first: slot, slug, counted rounds per way of playing, publication date and study page. Leaves the returns out, because one sample per game is no basis for ranking games; get_study gives them with their range.",
+    inputSchema: {},
+    annotations,
+  }, () => run(() => listStudies(client)));
+
   server.registerTool("get_study", {
     title: "SlotAudit's counted study of a slot",
     description: "Counted return per mode (standard, ante, bonus buy) from SlotAudit's studies of a studio's demo, with counted rounds, 95% interval, publication date, study page and rounds.csv URL. One sample, not proof of the game's true return.",
-    inputSchema: { study: z.string().min(2).max(160).describe("A slot slug (e.g. \"sweet-bonanza-1000\") or a study id") },
+    inputSchema: { study: z.string().min(2).max(160).describe("A slot slug (e.g. \"sweet-bonanza-1000\") or a study id; see list_studies") },
     annotations,
   }, ({ study }) => run(() => getStudy(client, study)));
 

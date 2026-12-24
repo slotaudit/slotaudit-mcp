@@ -1,4 +1,4 @@
-export const USER_AGENT = "slotaudit-mcp/0.1 (+https://slotaudit.com/data)";
+export const USER_AGENT = "slotaudit-mcp/0.2 (+https://slotaudit.com/data)";
 export const DEFAULT_BASE_URL = "https://slotaudit.com";
 
 export class NotFoundError extends Error {

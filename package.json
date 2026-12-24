@@ -1,6 +1,6 @@
 {
   "name": "slotaudit-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only MCP server over SlotAudit's public data: studio-stated slot figures, counted study results and casino-stated RTP figures.",
   "type": "module",
   "main": "dist/index.js",

@@ -4,7 +4,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 const transport = new StdioClientTransport({ command: process.execPath, args: ["dist/index.js"], env: { ...process.env } });
-const client = new Client({ name: "slotaudit-mcp-live-check", version: "0.1.0" });
+const client = new Client({ name: "slotaudit-mcp-live-check", version: "0.2.0" });
 await client.connect(transport);
 const { tools } = await client.listTools();
 console.log(`tools: ${tools.map((t) => t.name).join(", ")}\n`);
@@ -12,7 +12,10 @@ const calls = [
   ["find_slot", { query: "gates of olympus" }],
   ["get_slot", { slug: "gates-of-olympus" }],
   ["get_slot", { slug: "no-such-slot-xyz" }],
+  ["list_studies", {}],
   ["get_study", { study: "sweet-bonanza-1000" }],
+  ["get_study", { study: "sweet-bonanza-slot" }],
+  ["get_study", { study: "no-such-slot-xyz" }],
   ["casino_figures", { country: "netherlands", slot_slug: "gates-of-olympus" }],
   ["casino_figures", { country: "spain" }],
   ["list_markets", {}],
