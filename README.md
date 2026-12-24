@@ -23,6 +23,26 @@ Every answer carries the slotaudit.com page(s) and the reading or publication da
 
 ## Install
 
+In one line, with Git and Node.js 18 or later on the machine:
+
+```bash
+npx -y github:slotaudit/slotaudit-mcp
+```
+
+npm fetches this repository and builds it. The first start takes about half a minute, so run it once in a terminal and stop it with Ctrl+C before you add it to a client. Claude Desktop (`claude_desktop_config.json`), and the same shape for most MCP clients:
+
+```json
+{
+  "mcpServers": {
+    "slotaudit": { "command": "npx", "args": ["-y", "github:slotaudit/slotaudit-mcp"] }
+  }
+}
+```
+
+Claude Code: `claude mcp add slotaudit -- npx -y github:slotaudit/slotaudit-mcp`
+
+To look before you install: its page at [Glama](https://glama.ai/mcp/servers/slotaudit/slotaudit-mcp) shows the six tools with their inputs.
+
 The server is in the official MCP Registry as `io.github.slotaudit/slotaudit-mcp`. Its package is the MCP bundle `slotaudit-mcp-0.2.0.mcpb` on the [v0.2.0 release](https://github.com/slotaudit/slotaudit-mcp/releases/tag/v0.2.0); clients that take MCP bundles, such as Claude Desktop, install it from that file.
 
 From source, with Node.js 18 or later:
@@ -33,19 +53,9 @@ cd slotaudit-mcp
 npm install && npm run build
 ```
 
-Then point the client at the built server. Claude Desktop (`claude_desktop_config.json`), and the same shape for most MCP clients:
+Then point the client at the built server: `node` with `/path/to/slotaudit-mcp/dist/index.js`. Claude Code: `claude mcp add slotaudit -- node /path/to/slotaudit-mcp/dist/index.js`
 
-```json
-{
-  "mcpServers": {
-    "slotaudit": { "command": "node", "args": ["/path/to/slotaudit-mcp/dist/index.js"] }
-  }
-}
-```
-
-Claude Code: `claude mcp add slotaudit -- node /path/to/slotaudit-mcp/dist/index.js`
-
-The package is not on npm, so `npx slotaudit-mcp` does not work.
+The package is not on npm, so `npx slotaudit-mcp`, without `github:slotaudit/`, does not work.
 
 ## Configuration
 
