@@ -60,6 +60,14 @@ export interface SlotFacts {
   stated_rtp_versions: number[] | null;
   stated_rtp_range: string | null;
   max_win_times_bet: number | null;
+  /** What the source calls that figure. Absent in files from before 26 December 2026. */
+  max_win_basis?: "max_win" | "max_exposure" | null;
+  /** The highest win the studio says it has seen, where it states no maximum above it. Not a limit. */
+  highest_win_seen_times_bet?: number | null;
+  /** Only on a slot where the studio prints one. */
+  alternative_rtp?: number;
+  /** Only on a slot where the studio prints one: the version for Germany. */
+  german_rtp?: number;
   volatility_in_studio_words: string | null;
   bonus_buy_price_low: number | null;
   bonus_buy_price_high: number | null;

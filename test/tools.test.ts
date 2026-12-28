@@ -56,6 +56,20 @@ test("get_slot: not counted slot does not point to get_study", async () => {
   assert.doesNotMatch(r.text, /call get_study/);
 });
 
+test("get_slot: a max exposure is named as one, and the alternative and German RTP are said apart", async () => {
+  const r = await getSlot(client, "fixture-exposure");
+  assert.match(r.text, /Max exposure \(the source's own term for the most one round pays\): 20,000x bet/);
+  assert.doesNotMatch(r.text, /Max win/);
+  assert.match(r.text, /alternative RTP, a version a casino can choose: 94\.1/);
+  assert.match(r.text, /German RTP, the version for Germany: 88\.5/);
+});
+
+test("get_slot: the highest win a studio has seen is not shown as a max win", async () => {
+  const r = await getSlot(client, "fixture-highest-seen");
+  assert.match(r.text, /Max win: not stated/);
+  assert.match(r.text, /Highest win the studio says it has seen, not a limit: 6,420x bet/);
+});
+
 test("get_slot: 404 gives a clear 'no page' answer", async () => {
   const r = await getSlot(client, "does-not-exist");
   assert.equal(r.data.found, false);

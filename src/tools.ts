@@ -93,9 +93,12 @@ export async function getSlot(client: SlotAuditClient, slug: string): Promise<To
     `${s.name} by ${s.studio}. ${STUDIO_NOTE}`,
     `- Stated RTP: ${s.stated_rtp != null ? pct(s.stated_rtp) : "not a single figure"}` +
       (s.stated_rtp_versions?.length ? `; versions the studio lists: ${s.stated_rtp_versions.map(pct).join(", ")}` : "") +
-      (s.stated_rtp_range ? `; range ${s.stated_rtp_range}` : ""),
+      (s.stated_rtp_range ? `; range ${s.stated_rtp_range}` : "") +
+      (s.alternative_rtp != null ? `; what the studio calls the alternative RTP, a version a casino can choose: ${pct(s.alternative_rtp)}` : "") +
+      (s.german_rtp != null ? `; what the studio calls the German RTP, the version for Germany: ${pct(s.german_rtp)}` : ""),
     `- Volatility, in the studio's words: ${s.volatility_in_studio_words ?? "not stated"}`,
-    `- Max win: ${s.max_win_times_bet != null ? `${int(s.max_win_times_bet)}x bet` : "not stated"}`,
+    `- ${s.max_win_basis === "max_exposure" ? "Max exposure (the source's own term for the most one round pays)" : "Max win"}: ${s.max_win_times_bet != null ? `${int(s.max_win_times_bet)}x bet` : "not stated"}`,
+    ...(s.highest_win_seen_times_bet != null ? [`- Highest win the studio says it has seen, not a limit: ${int(s.highest_win_seen_times_bet)}x bet`] : []),
     `- Bonus buy price: ${s.bonus_buy_price_low != null ? `${s.bonus_buy_price_low}x` + (s.bonus_buy_price_high != null && s.bonus_buy_price_high !== s.bonus_buy_price_low ? ` to ${s.bonus_buy_price_high}x bet` : " bet") : "none stated"}`,
     `- Free spins: ${s.free_spins_one_in != null ? `about 1 in ${int(s.free_spins_one_in)} spins (studio's figure)` : "frequency not stated"}`,
     `- Hit rate: ${s.hit_rate_percent != null ? pct(s.hit_rate_percent) + " (studio's figure)" : "not stated"}`,
