@@ -13,7 +13,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/slotaudit/slotaudit-mcp/releases/download/v0.2.1/slotaudit-mcp-0.2.1.mcpb",
-      "fileSha256": "a129ce0b4d5726ae386cfe289cd8ed931edddbbc476775f76d3fa2ee0ef8c460",
+      "fileSha256": "f3d0715be75649bb8125df19745396e1d19a250d2c7aa0c57393fd92f55e6a2b",
       "transport": {
         "type": "stdio"
       }
