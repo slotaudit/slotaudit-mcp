@@ -14,8 +14,8 @@ It keeps three kinds of figures apart, and says which one you are looking at:
 
 - `find_slot` `{query}`: a slot name to at most 5 candidate slugs (name, studio, slotaudit.com page).
 - `get_slot` `{slug}`: the studio's stated figures with page, studio source and read date. If SlotAudit counted the game it points to `get_study`. An unknown slug answers "SlotAudit has no page for it".
-- `list_studies`: every counted study, newest first, with the slot's slug, the counted rounds per mode, the publication date and the study page. It leaves the returns out: one sample per game is no basis for ranking games.
-- `get_study` `{study}`: a slot slug or study id. Counted return per mode (standard, ante, bonus buy, super bonus buy), counted rounds, 95% interval, the RTP the demo states for that mode, publication date, study page and the `rounds.csv` URL.
+- `list_studies`: every counted study, newest first, with the slot's slug, the counted rounds per mode, a second count where there is one, the publication date and the study page. It leaves the returns out: one sample per game is no basis for ranking games.
+- `get_study` `{study}`: a slot slug or study id. Counted return per mode (standard, ante, bonus buy, super bonus buy), counted rounds, 95% interval, the RTP the demo states for that mode, publication date, study page and the `rounds.csv` URL. A slot that was counted twice comes with both counts, and they are never added up or averaged.
 - `casino_figures` `{country, slot_slug?, limit?}`: what licensed casinos in that country state, with the studio's top figure, read date and casino page. Country totals (figures compared, below the studio's top figure) are computed from the rows; rows marked as counted once with another are left out of totals.
 - `list_markets`: the countries with figures, counts and their slotaudit.com pages.
 
@@ -43,7 +43,7 @@ Claude Code: `claude mcp add slotaudit -- npx -y github:slotaudit/slotaudit-mcp`
 
 To look before you install: its page at [Glama](https://glama.ai/mcp/servers/slotaudit/slotaudit-mcp) shows the six tools with their inputs.
 
-The server is in the official MCP Registry as `io.github.slotaudit/slotaudit-mcp`. Its package is the MCP bundle `slotaudit-mcp-0.2.0.mcpb` on the [v0.2.0 release](https://github.com/slotaudit/slotaudit-mcp/releases/tag/v0.2.0); clients that take MCP bundles, such as Claude Desktop, install it from that file.
+The server is in the official MCP Registry as `io.github.slotaudit/slotaudit-mcp`. Its package is the MCP bundle `slotaudit-mcp-0.2.1.mcpb` on the [v0.2.1 release](https://github.com/slotaudit/slotaudit-mcp/releases/tag/v0.2.1); clients that take MCP bundles, such as Claude Desktop, install it from that file.
 
 From source, with Node.js 18 or later:
 
@@ -103,4 +103,4 @@ Code: MIT, see `LICENSE`. Data credit: **SlotAudit, https://slotaudit.com**.
 
 ## How to cite
 
-The tool: SlotAudit, *slotaudit-mcp 0.2.0*, https://github.com/slotaudit/slotaudit-mcp, https://doi.org/10.5281/zenodo.25420244 (`CITATION.cff`). A figure: the slotaudit.com page each answer names, with its date.
+The tool: SlotAudit, *slotaudit-mcp 0.2.1*, https://github.com/slotaudit/slotaudit-mcp, https://doi.org/10.5281/zenodo.25420244 (`CITATION.cff`). A figure: the slotaudit.com page each answer names, with its date.

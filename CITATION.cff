@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below; for a figure, cite the slotaudit.com page the answer names."
 type: software
 title: "slotaudit-mcp: a read-only MCP server over SlotAudit's public data"
-version: "0.2.0"
-date-released: 2026-12-24
+version: "0.2.1"
+date-released: 2026-12-30
 doi: 10.5281/zenodo.25420244
 authors:
   - family-names: Karajanov

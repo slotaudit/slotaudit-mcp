@@ -4,7 +4,7 @@ import { SlotAuditClient } from "./client.js";
 import { casinoFigures, findSlot, getSlot, getStudy, listMarkets, listStudies } from "./tools.js";
 import type { ToolResult } from "./types.js";
 
-export const VERSION = "0.2.0";
+export const VERSION = "0.2.1";
 
 async function run(fn: () => Promise<ToolResult>) {
   try {

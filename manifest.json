@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "slotaudit-mcp",
   "display_name": "SlotAudit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Read-only slot data from SlotAudit: studio-stated figures, counted study results, casino-stated RTP.",
   "author": {
     "name": "Matze Karajanov",

@@ -124,32 +124,50 @@ async function loadStudies(client: SlotAuditClient): Promise<Study[]> {
 export async function listStudies(client: SlotAuditClient): Promise<ToolResult> {
   const studies = (await loadStudies(client))
     .map((s) => {
-      const modes = Object.entries(s.modes).map(([mode, m]) => ({ mode, counted_rounds: m.counted_rounds }));
+      const counted = (all: Study["modes"]) => Object.entries(all).map(([mode, m]) => ({ mode, counted_rounds: m.counted_rounds }));
+      const modes = counted(s.modes), repeats = (s.repeats ?? []).map((r) => ({ modes: counted(r.modes) }));
       return {
         id: s.id, slot: s.slot, slot_slug: s.slot_slug, studio: s.studio, page: s.page, published: s.published,
-        counted_rounds: modes.reduce((sum, m) => sum + m.counted_rounds, 0), modes,
+        counted_rounds: [...modes, ...repeats.flatMap((r) => r.modes)].reduce((sum, m) => sum + m.counted_rounds, 0), modes, repeats,
       };
     })
     .sort((a, b) => b.published.localeCompare(a.published) || a.slot.localeCompare(b.slot));
   const rounds = studies.reduce((sum, s) => sum + s.counted_rounds, 0);
   const lines = studies.map((s) =>
-    `- ${s.slot} (${s.studio}), slug ${s.slot_slug}: ${s.modes.map((m) => `${int(m.counted_rounds)} ${modeLabel(m.mode)}`).join(", ")}; published ${s.published}; ${s.page}`);
+    `- ${s.slot} (${s.studio}), slug ${s.slot_slug}: ${s.modes.map((m) => `${int(m.counted_rounds)} ${modeLabel(m.mode)}`).join(", ")}${s.repeats.map((r) => `; counted again: ${r.modes.map((m) => `${int(m.counted_rounds)} ${modeLabel(m.mode)}`).join(", ")}`).join("")}; published ${s.published}; ${s.page}`);
   const text = `Studies published by SlotAudit: ${studies.length}, with ${int(rounds)} counted rounds. ${STUDY_NOTE}\n${NO_RANKING_NOTE}\n${lines.join("\n")}` +
     footer(["https://slotaudit.com/studies"], studies.length ? [`newest study published ${studies[0]!.published}`] : [`checked ${today()}`]);
   return { text, data: { note: `${STUDY_NOTE} ${NO_RANKING_NOTE}`, studies_published: studies.length, counted_rounds: rounds, studies, source: "https://slotaudit.com/studies" } };
 }
 
 // ---------- get_study ----------
-const studyData = (st: Study, client: SlotAuditClient) => ({
-  id: st.id, slot: st.slot, slot_slug: st.slot_slug, studio: st.studio, page: st.page, published: st.published,
-  rounds_csv: client.url(st.files.rounds), dataset_digest: st.dataset_digest ?? null,
-  modes: Object.entries(st.modes).map(([mode, m]) => ({
+const TWO_COUNTS_NOTE = "Two counts of one slot. Give both when you quote one; they are never added up or averaged.";
+
+const modesData = (modes: Study["modes"]) =>
+  Object.entries(modes).map(([mode, m]) => ({
     mode, counted_rounds: m.counted_rounds, counted_return_percent: m.observed_return_percent,
     interval_95_percent: m.return_percent_interval_95, studio_stated_rtp_percent: m.stated_rtp_percent,
     middle_100_spin_return_percent: m.middle_100_spin_return_percent ?? null,
     share_of_100_spin_stretches_ahead: m.share_of_100_spin_stretches_ahead ?? null,
-  })),
+  }));
+
+const studyData = (st: Study, client: SlotAuditClient) => ({
+  id: st.id, slot: st.slot, slot_slug: st.slot_slug, studio: st.studio, page: st.page, published: st.published,
+  rounds_csv: client.url(st.files.rounds), dataset_digest: st.dataset_digest ?? null, note: st.note ?? null,
+  modes: modesData(st.modes),
+  ...(st.repeats?.length ? {
+    repeats: st.repeats.map((r) => ({
+      registered_at: r.registered_at ?? null, rounds_csv: client.url(r.files.rounds), dataset_digest: r.dataset_digest ?? null, modes: modesData(r.modes),
+    })),
+    repeats_note: TWO_COUNTS_NOTE,
+  } : {}),
 });
+
+const modeLines = (modes: Study["modes"]) => Object.entries(modes).map(([mode, m]) =>
+  `- ${modeLabel(mode)}: ${int(m.counted_rounds)} counted rounds, counted return ${pct(m.observed_return_percent)}` +
+  (m.return_percent_interval_95 ? ` (95% interval ${num(m.return_percent_interval_95[0])}% to ${pct(m.return_percent_interval_95[1])})` : "") +
+  (m.stated_rtp_percent != null ? `; studio states ${pct(m.stated_rtp_percent)}` : "; the demo states no RTP for this way of playing (get_slot has the studio's figure for the slot)") +
+  (m.middle_100_spin_return_percent != null ? `; the middle 100-spin stretch gave back ${m.middle_100_spin_return_percent}% of its stake` + (m.share_of_100_spin_stretches_ahead != null ? ` and ${Math.round(m.share_of_100_spin_stretches_ahead * 100)}% of 100-spin stretches ended ahead` : "") : ""));
 
 export async function getStudy(client: SlotAuditClient, key: string): Promise<ToolResult> {
   const k = key.trim().toLowerCase();
@@ -166,15 +184,12 @@ export async function getStudy(client: SlotAuditClient, key: string): Promise<To
   }
   const blocks = hits.map((st) => {
     const lines = [`${st.slot} (${st.studio}), study published ${st.published}: ${st.page}`];
-    for (const [mode, m] of Object.entries(st.modes)) {
-      lines.push(
-        `- ${modeLabel(mode)}: ${int(m.counted_rounds)} counted rounds, counted return ${pct(m.observed_return_percent)}` +
-          (m.return_percent_interval_95 ? ` (95% interval ${num(m.return_percent_interval_95[0])}% to ${pct(m.return_percent_interval_95[1])})` : "") +
-          (m.stated_rtp_percent != null ? `; studio states ${pct(m.stated_rtp_percent)}` : "; the demo states no RTP for this way of playing (get_slot has the studio's figure for the slot)") +
-          (m.middle_100_spin_return_percent != null ? `; the middle 100-spin stretch gave back ${m.middle_100_spin_return_percent}% of its stake` + (m.share_of_100_spin_stretches_ahead != null ? ` and ${Math.round(m.share_of_100_spin_stretches_ahead * 100)}% of 100-spin stretches ended ahead` : "") : ""),
-      );
-    }
+    lines.push(...modeLines(st.modes));
+    if (st.note) lines.push(st.note);
     lines.push(`Every counted round: ${client.url(st.files.rounds)}`);
+    for (const r of st.repeats ?? []) {
+      lines.push(`${st.slot} was counted again${r.registered_at ? `, registered ${r.registered_at.slice(0, 10)}` : ""}:`, ...modeLines(r.modes), `Every round of that count: ${client.url(r.files.rounds)}`, TWO_COUNTS_NOTE);
+    }
     return lines.join("\n");
   });
   const text = `${STUDY_NOTE} ${RANGE_NOTE}\n\n${blocks.join("\n\n")}` +

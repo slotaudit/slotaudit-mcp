@@ -107,6 +107,28 @@ test("list_studies: every study once, newest first, with its rounds per way of p
   assert.ok(hasUrlAndDate(r.text));
 });
 
+const countedTwice = JSON.parse(fs.readFileSync("test/fixtures/study-counted-twice.json", "utf8")) as StudiesFile["studies"][number];
+const withTwice = (study = countedTwice) => new SlotAuditClient({ baseUrl: "http://fixture.invalid", fetchImpl: async () => new Response(JSON.stringify({ studies: [study] })) });
+
+test("a slot that was counted twice: both counts, each with its own figures, and never one figure of the two", async () => {
+  const r = await getStudy(withTwice(), "big-bass-bonanza-1000");
+  assert.match(r.text, /- standard: 50,000 counted rounds, counted return 122\.14%/i);
+  assert.match(r.text, /was counted again, registered 2026-12-29:\n- .*50,000 counted rounds, counted return 91\.7%/i);
+  assert.match(r.text, /never added up or averaged/);
+  assert.doesNotMatch(r.text, /106\.92|100,000/);
+  const [study] = r.data.studies as { modes: unknown[]; repeats: { modes: { counted_return_percent: number }[]; rounds_csv: string }[] }[];
+  assert.equal(study!.modes.length, 3);
+  assert.equal(study!.repeats[0]!.modes[0]!.counted_return_percent, 91.7014);
+  assert.notEqual(study!.repeats[0]!.rounds_csv, countedTwice.files.rounds);
+  const list = await listStudies(withTwice());
+  assert.equal(list.data.counted_rounds, 102000);
+  assert.match(list.text, /counted again: 50,000/);
+});
+
+test("get_study: the sentence the page puts beside a return comes along when the file has one", async () => {
+  assert.match((await getStudy(withTwice({ ...countedTwice, note: "Ten bonuses carry the first count." }), "big-bass-bonanza-1000")).text, /Ten bonuses carry the first count\./);
+});
+
 test("list_studies: gives no return, and says why", async () => {
   const r = await listStudies(client);
   assert.ok(r.text.includes(NO_RANKING_NOTE) && r.text.includes(STUDY_NOTE));

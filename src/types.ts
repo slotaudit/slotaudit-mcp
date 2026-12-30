@@ -18,6 +18,16 @@ export interface Study {
   dataset_digest?: string;
   files: { folder?: string; rounds: string; analysis?: string; manifest?: string };
   modes: Record<string, StudyMode>;
+  /** One sentence the page puts beside the counted return, such as how few rounds carry it. Not in every version of the file. */
+  note?: string;
+  /** Later counts of the same slot, each registered on its own. Never added up with the first or averaged. */
+  repeats?: StudyRepeat[];
+}
+export interface StudyRepeat {
+  dataset_digest?: string;
+  registered_at?: string;
+  files: { folder?: string; rounds: string; analysis?: string; manifest?: string };
+  modes: Record<string, StudyMode>;
 }
 export interface StudiesFile { studies: Study[] }
 

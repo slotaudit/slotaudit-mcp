@@ -1,0 +1,76 @@
+{
+ "id": "big-bass-bonanza-1000-50000-spins-counted-twice",
+ "slot": "Big Bass Bonanza 1000",
+ "slot_slug": "big-bass-bonanza-1000",
+ "studio": "Pragmatic Play",
+ "page": "https://slotaudit.com/studies/big-bass-bonanza-1000-50000-spins-counted-twice",
+ "published": "2026-12-30",
+ "dataset_digest": "8475e70fa5520071d28cdf681593a32ce74d18dee7bdaf4ed2449a62b12eadad",
+ "files": {
+  "folder": "https://slotaudit.com/data/research/8475e70fa5520071d28cdf681593a32ce74d18dee7bdaf4ed2449a62b12eadad",
+  "rounds": "https://slotaudit.com/data/research/8475e70fa5520071d28cdf681593a32ce74d18dee7bdaf4ed2449a62b12eadad/rounds.csv",
+  "analysis": "https://slotaudit.com/data/research/8475e70fa5520071d28cdf681593a32ce74d18dee7bdaf4ed2449a62b12eadad/analysis.json",
+  "manifest": "https://slotaudit.com/data/research/8475e70fa5520071d28cdf681593a32ce74d18dee7bdaf4ed2449a62b12eadad/manifest.json"
+ },
+ "setting": "The studio's public demo, play money. One sample: a range, not the game's own figure.",
+ "modes": {
+  "standard": {
+   "counted_rounds": 50000,
+   "stated_rtp_percent": 96.51,
+   "observed_return_percent": 122.1408,
+   "return_percent_interval_95": [
+    106.50193499999999,
+    139.89264
+   ],
+   "middle_100_spin_return_percent": 68,
+   "share_of_100_spin_stretches_ahead": 0.328
+  },
+  "bonus_buy": {
+   "counted_rounds": 1000,
+   "stated_rtp_percent": 96.51,
+   "observed_return_percent": 92.033,
+   "return_percent_interval_95": [
+    83.575505,
+    101.10615999999999
+   ],
+   "middle_100_spin_return_percent": null,
+   "share_of_100_spin_stretches_ahead": null
+  },
+  "super_bonus_buy": {
+   "counted_rounds": 1000,
+   "stated_rtp_percent": 96.51,
+   "observed_return_percent": 102.76046666666667,
+   "return_percent_interval_95": [
+    86.96139226836203,
+    119.83766037233822
+   ],
+   "middle_100_spin_return_percent": null,
+   "share_of_100_spin_stretches_ahead": null
+  }
+ },
+ "repeats": [
+  {
+   "dataset_digest": "9d2073e22ffcb9f88baa4a0f5f00e6131f253436c2bef07cfd1687d4ff3340c1",
+   "registered_at": "2026-12-29T16:31:36",
+   "files": {
+    "folder": "https://slotaudit.com/data/research/9d2073e22ffcb9f88baa4a0f5f00e6131f253436c2bef07cfd1687d4ff3340c1",
+    "rounds": "https://slotaudit.com/data/research/9d2073e22ffcb9f88baa4a0f5f00e6131f253436c2bef07cfd1687d4ff3340c1/rounds.csv",
+    "analysis": "https://slotaudit.com/data/research/9d2073e22ffcb9f88baa4a0f5f00e6131f253436c2bef07cfd1687d4ff3340c1/analysis.json",
+    "manifest": "https://slotaudit.com/data/research/9d2073e22ffcb9f88baa4a0f5f00e6131f253436c2bef07cfd1687d4ff3340c1/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 50000,
+     "stated_rtp_percent": 96.51,
+     "observed_return_percent": 91.7014,
+     "return_percent_interval_95": [
+      80.09349499999999,
+      105.144025
+     ],
+     "middle_100_spin_return_percent": 55,
+     "share_of_100_spin_stretches_ahead": 0.242
+    }
+   }
+  }
+ ]
+}
