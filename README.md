@@ -1,6 +1,6 @@
 # slotaudit-mcp
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/slotaudit-slotaudit-mcp-wys648?v=b82f76f8365c0653373781ce39154ce3&variant=verified)](https://m8ven.ai/mcp/slotaudit-slotaudit-mcp-wys648?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/slotaudit-slotaudit-mcp-wys648?v=b82f76f8365c0653373781ce39154ce3&variant=verified)](https://m8ven.ai/mcp/slotaudit-slotaudit-mcp-wys648?s=readme) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/slotaudit/slotaudit-mcp)
 
 A small, read-only [MCP](https://modelcontextprotocol.io) server over the public data of SlotAudit (https://slotaudit.com/data): slot figures as studios state them, counted study results and the RTP licensed casinos state. No API key, no account, no write access.
 
