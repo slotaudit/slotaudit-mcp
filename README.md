@@ -1,5 +1,7 @@
 # slotaudit-mcp
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/slotaudit-slotaudit-mcp-wys648?v=b82f76f8365c0653373781ce39154ce3&variant=verified)](https://m8ven.ai/mcp/slotaudit-slotaudit-mcp-wys648?s=readme)
+
 A small, read-only [MCP](https://modelcontextprotocol.io) server over the public data of SlotAudit (https://slotaudit.com/data): slot figures as studios state them, counted study results and the RTP licensed casinos state. No API key, no account, no write access.
 
 It keeps three kinds of figures apart, and says which one you are looking at:
