@@ -1,5 +1,7 @@
 # slotaudit-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-slotaudit-slotaudit-mcp-f74653b3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-slotaudit-slotaudit-mcp-f74653b3)
+
 A small, read-only [MCP](https://modelcontextprotocol.io) server over the public data of SlotAudit (https://slotaudit.com/data): slot figures as studios state them, counted study results and the RTP licensed casinos state. No API key, no account, no write access.
 
 It keeps three kinds of figures apart, and says which one you are looking at:
